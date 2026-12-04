@@ -6,6 +6,41 @@
 <title>DE Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#F4F5FA;color:#111827;font-family:Inter,system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+a{color:#3B4FD8}a:hover{color:#26339A}
+:focus-visible{outline:3px solid #818CF8;outline-offset:2px}
+.shell{display:flex;min-height:100vh}
+.nav{flex:0 0 220px;background:#111827;color:#E5E7EB;padding:20px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 18px;color:#fff;text-decoration:none;font:700 18px 'Space Grotesk',sans-serif}
+.brand:hover{color:#fff}
+.nav-link{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:#D1D5DB;text-decoration:none;font-size:14px}
+.nav-link.sub{padding-left:26px}
+.nav-link:hover{color:#fff;background:#1F2937}
+.nav-link.on{background:#1F2937;color:#fff;font-weight:600}
+.content{flex:1;min-width:0;display:flex}
+.content>*{flex:1;min-width:0}
+.content .app-body{flex:1 1 auto !important;width:100%}
+.screen-error{padding:28px}.screen-error pre{white-space:pre-wrap;background:#FEF2F2;color:#991B1B;padding:12px;border-radius:10px}
+@media (max-width:900px){
+.shell{flex-direction:column}
+.nav{flex:none;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:8px 10px;gap:4px;z-index:20}
+.brand{padding:0 8px 0 2px;flex:none}
+.nav-link{flex:none;white-space:nowrap}
+.nav-link.sub{padding-left:12px}
+}
+
+/* Desktop: the screens were designed for a 1440px canvas, so scale them down a bit
+   and keep very wide windows from stretching the content. */
+@media (min-width: 901px) {
+  html { zoom: 0.85; }
+  .nav { height: calc(100vh / 0.85); }
+  .shell { min-height: calc(100vh / 0.85); }
+  .content > * { max-width: 1500px; }
+}
+</style>
 </head>
 <body>
 <div id="root"></div>

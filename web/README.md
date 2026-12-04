@@ -24,7 +24,7 @@ Open the address Vite prints (http://localhost:5173/DElab/). Progress is saved i
   template needs; `setState()` re-renders.
 - `src/lib/template.jsx` and `src/lib/parse.js`: a small renderer that turns a template plus
   values into React elements.
-- `src/App.jsx`: the sidebar and hash routes (`#/book`, `#/sql`, `#/practice?t=2`, ...).
+- `index.html`: page shell styles (menu, fonts, layout). `src/App.jsx`: the sidebar and hash routes (`#/book`, `#/sql`, `#/practice?t=2`, ...).
 - `tools/extract_screens.py`: regenerates `src/screens` from the design-canvas files in `app/lab`.
 
 ## Deploy
