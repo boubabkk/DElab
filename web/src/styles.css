@@ -22,3 +22,12 @@ a{color:#3B4FD8}a:hover{color:#26339A}
 .nav-link{flex:none;white-space:nowrap}
 .nav-link.sub{padding-left:12px}
 }
+
+/* Desktop: the screens were designed for a 1440px canvas, so scale them down a bit
+   and keep very wide windows from stretching the content. */
+@media (min-width: 901px) {
+  html { zoom: 0.85; }
+  .nav { height: calc(100vh / 0.85); }
+  .shell { min-height: calc(100vh / 0.85); }
+  .content > * { max-width: 1500px; }
+}
