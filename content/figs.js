@@ -3,12 +3,12 @@ const FIG = (ch, f, up) => {
   const T = { good: 'background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0', bad: 'background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA', warn: 'background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A', info: 'background: #EEF2FF; color: #3730A3; border: 1px solid #C7D2FE', plain: 'background: #FFFFFF; color: #111827; border: 1px solid #E5E7EB' };
   const btn = (label, onClick, on) => ({ label, onClick, style: 'min-height: 40px; padding: 0 14px; border-radius: 10px; font-size: 13px; font-weight: 600; border: 1px solid ' + (on ? '#4F46E5' : '#D1D5DB') + '; background: ' + (on ? '#4F46E5' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#111827') });
   const ro = (label, value, tone) => ({ label, value: String(value), style: T[tone || 'plain'] });
-  const bar = (label, v, max, color, text) => ({ label, text: text === undefined ? String(v) : text, w: String(Math.max(1, Math.min(100, Math.round(v / (max || 1) * 100)))), color });
+  const bar = (label, v, max, color, text, sub) => ({ label, sub: sub || '', text: text === undefined ? String(v) : text, w: String(Math.max(1, Math.min(100, Math.round(v / (max || 1) * 100)))), color });
   const line = (t, tone) => ({ t, s: tone ? T[tone] : 'background: transparent; color: #374151; border: 1px solid transparent' });
   const node = (title, sub, lines, tone) => ({ title, sub, lines, style: T[tone || 'plain'] });
   const ev = (who, text, tone) => ({ who, text, style: T[tone || 'plain'] });
   const g = (k, d) => (f[k] === undefined ? d : f[k]);
-  const base = { ranges: [], groups: [], readouts: [], bars: [], nodes: [], timeline: [], code: '', lang: 'sql', codeName: '' };
+  const base = { ranges: [], groups: [], readouts: [], bars: [], nodes: [], timeline: [], strip: null, code: '', lang: 'sql', codeName: '' };
 
   if (ch === 0) {
     const slow = g('slow', 3), N = g('n', 10);
@@ -25,7 +25,16 @@ const FIG = (ch, f, up) => {
       caption: '100 API requests to your delay dashboard. Add slow requests and watch which number moves.',
       ranges: [{ label: 'Slow requests (out of 100)', val: String(slow), min: '0', max: '20', step: '1', show: String(slow), set: (e) => up({ slow: +e.target.value }) },
                { label: 'Backend calls per page load', val: String(N), min: '1', max: '100', step: '1', show: String(N), set: (e) => up({ n: +e.target.value }) }],
-      bars: [bar('mean', mean, mx, '#9CA3AF', mean + ' ms'), bar('p50 (median)', p50, mx, '#059669', p50 + ' ms'), bar('p95', p95, mx, '#D97706', p95 + ' ms'), bar('p99', p99, mx, '#DC2626', p99 + ' ms')],
+      strip: {
+        title: 'All 100 requests, sorted from fastest to slowest',
+        cols: s.map((v, i) => ({ style: 'flex: 1 1 0; min-width: 0; height: ' + Math.max(4, Math.round(Math.min(v, 1000) / 1000 * 100)) + '%; background: ' + (i === 49 ? '#059669' : i === 94 ? '#D97706' : i === 98 ? '#DC2626' : (v > 500 ? '#FCA5A5' : '#C7D2FE')) + '; border-radius: 2px 2px 0 0' })),
+        marks: [['p50 = request #50', 49, '#059669'], ['p95 = #95', 94, '#D97706'], ['p99 = #99', 98, '#DC2626']].map(([t, i, c], k) => ({ t: t + ': ' + s[i] + ' ms', style: 'position: absolute; top: ' + (k * 21) + 'px; left: ' + (i + 0.5) + '%; transform: translateX(-' + (i > 90 ? 100 : 50) + '%); white-space: nowrap; font-size: 12px; font-weight: 700; color: ' + c + '; border-left: 2px solid ' + c + '; padding-left: 4px' })),
+        note: 'Each bar is one request (taller = slower; bars above 1 s are cut). Count from the left: the 50th bar is the median, the 95th is p95, the 99th is p99.'
+      },
+      bars: [bar('Average (mean)', mean, mx, '#9CA3AF', mean + ' ms', 'All times added up ÷ 100. Slow requests drag it up, so it matches no real user.'),
+             bar('Median (p50)', p50, mx, '#059669', p50 + ' ms', 'Half the requests were faster than this: the typical user.'),
+             bar('p95', p95, mx, '#D97706', p95 + ' ms', '95 of 100 requests were faster. Only the slowest 5 took longer.'),
+             bar('p99', p99, mx, '#DC2626', p99 + ' ms', '99 of 100 requests were faster: the slowest 1 in 100, the "tail".')],
       readouts: [ro('Typical user (p50)', p50 + ' ms', 'good'), ro('Slowest 1% (p99)', p99 + ' ms', p99 > 500 ? 'bad' : 'good'), ro('Page loads that hit a p99-slow call', Math.round(hit * 100) + '%', hit > 0.3 ? 'bad' : 'warn')],
       insight: slow === 0 ? 'No slow requests: mean, median and p95 are close together.' : 'With ' + slow + ' slow requests, the median barely moves (' + p50 + ' ms) while p' + (slow >= 5 ? '95' : '99') + ' jumps. A page that makes ' + N + ' backend calls is slow ' + Math.round(hit * 100) + '% of the time even though each call is slow only 1% of the time: tail latency amplification.',
       job: 'Define pipeline SLAs as percentiles ("p95 freshness under 10 min"). Report median and p95 delay per bus line, never only the average.',
