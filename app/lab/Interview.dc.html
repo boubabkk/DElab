@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DE Lab — Interview drill</title>
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5FA}
+a{color:#3B4FD8}a:hover{color:#26339A}
+button{font:inherit;cursor:pointer}
+@media (max-width: 900px){
+.app-root{flex-direction:column !important;flex-wrap:nowrap !important}
+.app-nav{flex:none !important;width:100% !important;box-sizing:border-box !important;flex-direction:row !important;align-items:center !important;overflow-x:auto !important;padding:8px 10px !important;gap:4px !important;position:sticky;top:0;z-index:20}
+.app-nav a{white-space:nowrap;flex:none;padding:0 12px !important}
+.app-nav .nav-brand{padding:0 8px 0 2px !important;flex:none}
+.app-nav .nav-extra{display:none !important}
+.app-body{flex:1 1 auto !important;width:100% !important}
+.side-panel{flex:1 1 100% !important;max-width:none !important;border-right:0 !important;border-bottom:1px solid #E5E7EB;max-height:280px;overflow-y:auto}
+.main-pane{padding:16px !important}
+.pane-pad{padding:16px !important}
+}
+@media (max-width: 600px){
+h1{font-size:22px !important;line-height:1.25}
+.main-pane section{padding:16px !important}
+.hide-sm{display:none !important}
+}
+</style>
+</helmet>
+<div class="app-root" style="min-height: 1000px; display: flex; flex-wrap: wrap; background: #F4F5FA; font-family: Inter, system-ui, sans-serif; color: #111827">
+<nav aria-label="App" class="app-nav" style="flex: 0 0 220px; box-sizing: border-box; background: #111827; color: #E5E7EB; padding: 20px 14px; display: flex; flex-direction: column; gap: 6px">
+<div class="nav-brand" style="display: flex; align-items: center; gap: 10px; padding: 0 8px 18px">
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#6366F1"></rect><path d="M9 21V9h7a4 4 0 010 8H9" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; color: #FFFFFF">DE Lab</span>
+</div>
+<a href="Projects.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; color: #D1D5DB; text-decoration: none; font-size: 14px">Projects</a>
+<a href="Transit.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px 0 26px; border-radius: 10px; color: #D1D5DB; text-decoration: none; font-size: 14px">Montréal Transit</a>
+<a href="Book.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; color: #D1D5DB; text-decoration: none; font-size: 14px">Book</a>
+<a href="Challenge.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px 0 26px; border-radius: 10px; color: #D1D5DB; text-decoration: none; font-size: 14px">Book challenges</a>
+<a href="https://claude.ai/artifact/2zo393iaG2H8dFtnb4byuQ" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px 0 26px; border-radius: 10px; color: #A5B4FC; text-decoration: none; font-size: 14px; font-weight: 600">Book tutor (AI) ↗</a>
+<a href="SQL.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; color: #D1D5DB; text-decoration: none; font-size: 14px">SQL</a>
+<a href="SQLPractice.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px 0 26px; border-radius: 10px; color: #D1D5DB; text-decoration: none; font-size: 14px">SQL practice</a>
+<a href="Interview.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; background: #1F2937; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px">Interview drill</a>
+<a href="Exercises.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; color: #D1D5DB; text-decoration: none; font-size: 14px">GitHub exercises</a>
+</nav>
+
+<div class="app-body main-pane" style="flex: 999 1 900px; min-width: 0; padding: 28px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<main class="main-pane" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div>
+<div style="font-size: 13px; color: #6B7280">Mixed drill · DDIA chapters 3, 4, 6, 7, 11</div>
+<h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px">Interview drill</h1>
+</div>
+<div style="display: flex; gap: 8px; font-size: 13px; font-weight: 600">
+<span style="padding: 8px 12px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E5E7EB">Question {{qn}} of {{total}}</span>
+<span style="padding: 8px 12px; border-radius: 999px; background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0">Score {{score}}</span>
+</div>
+</div>
+<div style="display: flex; gap: 4px" aria-hidden="true">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="5"><span style="{{d}}"></span></sc-for>
+</div>
+
+<sc-if value="{{inProgress}}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="q" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 16px">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #EEF2FF; color: #3730A3">{{q.tag}}</span>
+<h2 id="q" style="margin: 0; font-size: 20px; line-height: 1.45; font-weight: 600">{{q.text}}</h2>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{options}}" as="o" hint-placeholder-count="4">
+<button type="button" onClick="{{o.pick}}" style="{{o.style}}"><span style="{{o.keyStyle}}">{{o.key}}</span><span style="flex: 1; text-align: left">{{o.text}}</span></button>
+</sc-for>
+</div>
+<sc-if value="{{answered}}" hint-placeholder-val="{{ false }}">
+<div style="border-radius: 12px; padding: 16px; background: {{fbBg}}; display: flex; flex-direction: column; gap: 8px">
+<div style="font-weight: 700">{{fbTitle}}</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6">{{q.why}}</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #374151"><strong>Say it out loud:</strong> {{q.say}}</p>
+<p style="margin: 0; font-size: 13px; color: #4B5563">Read: {{q.ref}}</p>
+</div>
+<button type="button" onClick="{{next}}" style="align-self: flex-end; min-height: 44px; padding: 0 22px; border-radius: 10px; border: 0; background: #4F46E5; color: #FFFFFF; font-weight: 600">{{nextLabel}}</button>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Drill complete: {{score}}</h2>
+<p style="margin: 0; font-size: 15px; color: #374151">Questions you missed come back in tomorrow's drill. Two misses on the same concept send you to its lesson in Book.</p>
+<button type="button" onClick="{{restart}}" style="align-self: flex-start; min-height: 44px; padding: 0 22px; border-radius: 10px; border: 0; background: #4F46E5; color: #FFFFFF; font-weight: 600">Start again</button>
+</section>
+</sc-if>
+</main>
+
+<aside style="flex: 1 1 280px; max-width: 340px; display: flex; flex-direction: column; gap: 16px">
+<section style="background: #111827; color: #E5E7EB; border-radius: 16px; padding: 20px">
+<h2 style="margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: #FFFFFF">How to answer in an interview</h2>
+<ol style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; display: flex; flex-direction: column; gap: 6px">
+<li><strong style="color: #FFFFFF">Name the concept.</strong> "This is a skew problem."</li>
+<li><strong style="color: #FFFFFF">Give the trade-off.</strong> What you gain, what it costs.</li>
+<li><strong style="color: #FFFFFF">Use your project.</strong> "In my transit pipeline I…"</li>
+</ol>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; padding: 20px">
+<h2 style="margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 16px">Drill modes</h2>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+<button type="button" style="min-height: 44px; text-align: left; padding: 0 12px; border-radius: 10px; border: 2px solid #4F46E5; background: #EEF2FF; color: #111827; font-weight: 600">Practice · explanations after each</button>
+<button type="button" style="min-height: 44px; text-align: left; padding: 0 12px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151">Timed · 90 seconds a question</button>
+<button type="button" style="min-height: 44px; text-align: left; padding: 0 12px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151">Mistakes only</button>
+</div>
+</section>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { i: 0, pick: null, score: 0 }; }
+  renderVals() {
+    const Q = [
+      { tag: 'Ch. 3 · Column storage', text: 'Analysts aggregate 3 of 120 columns over 2 billion rows. Which storage layout helps most?',
+        o: ['Row storage with a B-tree index on every column', 'Column storage such as Parquet or Delta', 'A hash index on the primary key', 'Normalize the table into third normal form'], a: 1,
+        why: 'Column storage reads only the 3 columns the query needs and compresses each column well. Row storage must read all 120 columns of every row.',
+        say: '"Analytical scans touch few columns and many rows, so I store facts in Parquet or Delta, partitioned by date."', ref: 'DDIA Ch. 3, "Column-Oriented Storage", p. 95' },
+      { tag: 'Ch. 7 · Transactions', text: 'A nightly load fails at 60% and Airflow retries it. Which design prevents duplicate rows?',
+        o: ['Plain INSERT, and run a dedup query every week', 'Load into a staging table, then MERGE on a natural key in one transaction', 'Raise the retry count to 5', 'Disable retries and fix failures by hand'], a: 1,
+        why: 'Staging plus MERGE makes the load idempotent: a rerun updates the same keys instead of adding rows, and the transaction means readers never see half a load.',
+        say: '"I make every load safe to rerun: staging, then MERGE on the business key, inside one transaction."', ref: 'DDIA Ch. 7, "The Meaning of ACID", p. 223' },
+      { tag: 'Ch. 6 · Partitioning', text: 'One customer_id holds 40% of events. One Spark task runs for an hour while the others finish in a minute. Best first fix?',
+        o: ['Add more executors', 'Give executors more memory', 'Salt the hot key so its rows spread over several partitions', 'Sort the data by customer_id first'], a: 2,
+        why: 'More machines do not help when one partition holds most of the work. Salting splits the hot key across partitions, then a second step combines the partial results.',
+        say: '"That is data skew. I would confirm it in the Spark UI, then salt the hot key, or use adaptive query execution\'s skew-join handling."', ref: 'DDIA Ch. 6, "Skewed Workloads and Relieving Hot Spots", p. 205' },
+      { tag: 'Ch. 11 · Stream processing', text: 'Kafka delivers messages at least once. How do you get exactly-once results in the sink?',
+        o: ['Turn off producer retries', 'Use a single partition', 'Commit the offset before processing each message', 'Make sink writes idempotent, keyed on a unique event ID'], a: 3,
+        why: 'Duplicates will arrive. If writing the same event twice has the same effect as writing it once, the result is exactly once even though delivery is at least once.',
+        say: '"Exactly-once in practice is at-least-once delivery plus idempotent writes, for example a Delta MERGE on event_id."', ref: 'DDIA Ch. 11, "Fault Tolerance", p. 476' },
+      { tag: 'Ch. 4 · Schema evolution', text: 'You add a field to an Avro schema. How do you keep consumers on the old schema working?',
+        o: ['Add the field with a default value', 'Rename an existing field to the new name', 'Make the new field required', 'Change the type of an existing field'], a: 0,
+        why: 'A default lets old and new readers resolve records written with either schema. Renames, new required fields and type changes break compatibility.',
+        say: '"I only make compatible changes, such as optional fields with defaults, and I check them against the schema registry in CI."', ref: 'DDIA Ch. 4, "Avro", p. 122' }
+    ];
+    const { i, pick, score } = this.state;
+    const done = i >= Q.length;
+    const q = Q[Math.min(i, Q.length - 1)];
+    const answered = pick !== null;
+    const right = answered && pick === q.a;
+    const keys = ['A', 'B', 'C', 'D'];
+    const options = q.o.map((text, k) => {
+      const isPick = pick === k, isAns = k === q.a;
+      const bg = answered ? (isAns ? '#ECFDF5' : (isPick ? '#FEF2F2' : '#FFFFFF')) : '#FFFFFF';
+      const bd = answered ? (isAns ? '#059669' : (isPick ? '#DC2626' : '#E5E7EB')) : '#D1D5DB';
+      return {
+        key: keys[k], text,
+        pick: () => { if (!answered) this.setState({ pick: k, score: score + (k === q.a ? 1 : 0) }); },
+        style: 'display: flex; gap: 12px; align-items: center; min-height: 52px; padding: 10px 14px; border-radius: 12px; font-size: 15px; color: #111827; background: ' + bg + '; border: 2px solid ' + bd,
+        keyStyle: 'flex: none; width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; background: #F3F4F6; color: #374151'
+      };
+    });
+    const dots = Q.map((_, k) => 'flex: 1; height: 6px; border-radius: 3px; background: ' + (k < i ? '#4F46E5' : (k === i && !done ? '#A5B4FC' : '#E5E7EB')));
+    return {
+      q, options, dots, answered, done, inProgress: !done,
+      qn: String(Math.min(i + 1, Q.length)), total: String(Q.length), score: score + ' / ' + Q.length,
+      fbBg: right ? '#ECFDF5' : '#FEF2F2', fbTitle: right ? 'Correct' : 'Not this one. The right answer is highlighted.',
+      nextLabel: i === Q.length - 1 ? 'See results' : 'Next question',
+      next: () => this.setState({ i: i + 1, pick: null }),
+      restart: () => this.setState({ i: 0, pick: null, score: 0 })
+    };
+  }
+}
+</script>
+</body>
+</html>

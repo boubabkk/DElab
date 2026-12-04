@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DE Lab Tutor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm study companion, precise like a datasheet.
+   IDEA: a lab notebook beside the DDIA chapter you are on.
+   PICTURE: the conversation itself, with the current concept pinned above it.
+   COLOUR and TYPE: indigo strip like DE Lab, white sheet, pale indigo zones; Space Grotesk + Inter.
+   LAYOUT: context column left, chat right; stacks under 860px. */
+:root{color-scheme:light;--bg:#F4F5FA;--sheet:#FFFFFF;--ink:#111827;--mute:#6B7280;--line:#E5E7EB;--accent:#4F46E5;--zone:#EEF2FF;--me:#4F46E5;--code:#0B1020}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button,select,textarea{font:inherit}
+:focus-visible{outline:3px solid #818CF8;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:flex;min-height:100vh}
+.nav{flex:0 0 220px;background:#111827;color:#E5E7EB;padding:20px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 18px;font:700 18px 'Space Grotesk',sans-serif;color:#fff}
+.nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:#D1D5DB;text-decoration:none;font-size:14px}
+.nav a.sub{padding-left:26px}.nav a.on{background:#1F2937;color:#fff;font-weight:600}.nav a:hover{color:#fff}
+.main{flex:1;min-width:0}
+.bar{background:#fff;border-bottom:1px solid var(--line);padding:16px 24px}
+.bar small{display:block;font-size:13px;color:var(--mute)}.bar h1{margin:2px 0 0;font:700 26px/1.15 'Space Grotesk',sans-serif}
+.wrap{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;padding:20px 24px;max-width:1400px}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.app{flex-direction:column}.nav{flex:none;height:auto;z-index:5;flex-direction:row;overflow-x:auto;padding:8px 10px;gap:4px}.brand{padding:0 8px 0 2px;flex:none}.nav a{flex:none;white-space:nowrap;padding:0 12px}.nav a.sub{padding-left:12px}.wrap{padding:16px}}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:18px}
+.side{display:flex;flex-direction:column;gap:14px;align-self:start}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
+select{width:100%;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);color:var(--ink)}
+.pin{background:var(--zone);border-radius:12px;padding:12px 14px;font-size:14px}
+.pin h2{margin:0 0 4px;font:600 17px 'Space Grotesk',sans-serif}.pin p{margin:0;color:var(--mute)}
+.tog{display:flex;gap:10px;align-items:center;font-size:14px;min-height:44px}
+.tog input{width:20px;height:20px;accent-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);font-size:14px;cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+</style>
+<div class="app">
+<nav class="nav" aria-label="DE Lab">
+<div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#6366F1"></rect><path d="M9 21V9h7a4 4 0 010 8H9" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>DE Lab</div>
+<a href="https://claude.ai/artifact/H9sZWArB5piQcoeuFNSYox#page-learning">Projects</a>
+<a class="sub" href="https://claude.ai/artifact/H9sZWArB5piQcoeuFNSYox#page-learning">Montréal Transit</a>
+<a href="https://claude.ai/artifact/H9sZWArB5piQcoeuFNSYox#page-learning">Book</a>
+<a class="sub" href="https://claude.ai/artifact/H9sZWArB5piQcoeuFNSYox#page-learning">Book challenges</a>
+<a class="sub on" href="#" aria-current="page">Book tutor (AI)</a>
+<a href="https://claude.ai/artifact/H9sZWArB5piQcoeuFNSYox#page-learning">SQL</a>
+<a class="sub" href="https://claude.ai/artifact/H9sZWArB5piQcoeuFNSYox#page-learning">SQL practice</a>
+<a href="https://claude.ai/artifact/H9sZWArB5piQcoeuFNSYox#page-learning">Interview drill</a>
+<a href="https://claude.ai/artifact/H9sZWArB5piQcoeuFNSYox#page-learning">GitHub exercises</a>
+</nav>
+<div class="main">
+<header class="bar"><small>Book · AI tutor</small><h1>Ask anything about the book and data engineering</h1></header>
+<main class="wrap">
+<aside class="side">
+<section class="card">
+<label for="ch">Chapter</label><select id="ch"></select>
+<div style="height:12px"></div>
+<label for="co">Concept</label><select id="co"></select>
+<div style="height:12px"></div>
+<div class="pin" id="pin"></div>
+<label class="tog"><input type="checkbox" id="ctx" checked> Focus answers on this concept</label>
+</section>
+<section class="card">
+<label>Quick asks</label>
+<div class="chips" id="chips"></div>
+</section>
+</aside>
+<style>
+.chat{display:flex;flex-direction:column;min-height:min(78vh,820px);padding:0;overflow:hidden}
+.log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px;background:#F9FAFB}
+.msg{max-width:min(760px,100%);padding:12px 14px;border-radius:14px;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--me);color:#fff;border-bottom-right-radius:4px;white-space:pre-wrap}
+.msg.ai{align-self:stretch;max-width:none;background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-bottom-left-radius:4px}
+.msg.ai p{margin:0 0 8px}.msg.ai p:last-child{margin:0}.msg.ai ul{margin:4px 0 8px;padding-left:20px}
+.msg.ai pre{background:var(--code);color:#E5E7EB;padding:12px;border-radius:10px;overflow-x:auto;font:13px/1.6 'JetBrains Mono',monospace;margin:8px 0}
+.msg.ai code{font-family:'JetBrains Mono',monospace;font-size:13px;background:#E0E7FF;padding:1px 5px;border-radius:5px}
+.msg.ai pre code{background:none;padding:0}
+.msg.err{align-self:flex-start;background:#FEF2F2;color:#991B1B}
+.empty{margin:auto;text-align:center;color:var(--mute);max-width:440px;font-size:15px}
+.empty h1{font:700 clamp(24px,3vw,32px)/1.1 'Space Grotesk',sans-serif;color:var(--ink);margin:0 0 8px;text-wrap:balance}
+.ask{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line);align-items:flex-end;flex-wrap:wrap}
+.ask textarea{flex:1 1 260px;min-height:48px;max-height:200px;resize:vertical;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);font-size:16px}
+.btn{min-height:48px;padding:0 18px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.vz{margin:12px 0;border-radius:14px;background:#fff;border:1px solid var(--line);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+.vz>.vz-hint{padding:14px}
+.vz-top{color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;padding:6px 14px}
+.vz-in{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.vz-flowsvg{display:block;max-width:none;height:auto}.vz-n{cursor:pointer}.vz-n:focus{outline:none}.vz-n:focus rect{stroke-width:4}
+.vz-nt{font:600 13px Inter,sans-serif}.vz-el{font:500 11px Inter,sans-serif;fill:#334155}
+.vz-prog{height:6px;border-radius:3px;background:#E5E7EB;overflow:hidden}.vz-prog span{display:block;height:100%;background:linear-gradient(90deg,#4F46E5,#0EA5E9,#059669);transition:width .3s}
+.vz-st{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.vz-st button{all:unset;display:flex;align-items:center;gap:10px;cursor:pointer;min-height:40px;width:100%}
+.vz-st .num{flex:none;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.vz-st .tt{font-weight:600;font-size:15px;color:#374151}.vz-st li.on .tt{color:#111827}.vz-st li.done .tt{color:#6B7280}
+.vz-st p{margin:4px 0 6px 40px;padding:10px 12px;border-left:4px solid;border-radius:8px;background:#F8FAFC;font-size:15px;line-height:1.6}
+.vz-h{font:700 18px 'Space Grotesk',sans-serif;color:#111827}.vz-cap{margin:-6px 0 0;color:var(--mute);font-size:13px}
+.vz-hint{margin:0;color:var(--mute);font-size:13px}.vz-note{margin:0;padding:10px 12px;border-radius:10px;background:var(--zone);font-size:14px}
+.vz-b{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.vz-b.pri{background:var(--accent);border-color:var(--accent);color:#fff}.vz-b:disabled{opacity:.45;cursor:default}.vz-b.off{opacity:.45}.vz-b i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.vz-nav,.vz-leg{display:flex;gap:8px;flex-wrap:wrap}.vz-nav{justify-content:space-between}
+.vz-dots{display:flex;gap:6px;flex-wrap:wrap}.vz-dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:var(--sheet);cursor:pointer}.vz-dot.on{background:var(--accent);border-color:var(--accent)}
+.vz-step{padding:12px;border-radius:10px;background:var(--zone)}.vz-step p{margin:6px 0 0}
+.vz-bar{display:grid;grid-template-columns:minmax(80px,30%) 1fr auto;gap:10px;align-items:center;width:100%;min-height:36px;padding:4px 6px;border:1px solid transparent;border-radius:8px;background:none;color:var(--ink);font-size:13px;text-align:left;cursor:pointer}
+.vz-bar.on{border-color:var(--accent)}.vz-bar .t{height:18px;border-radius:5px;background:var(--line);overflow:hidden}.vz-bar .t span{display:block;height:100%;transition:width .3s}.vz-bar .v{font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.vz-svg{width:100%;height:auto}.vz-grid{stroke:var(--line)}.vz-ax{fill:var(--mute);font-size:11px;font-family:Inter,sans-serif}
+.vz-sl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;font-weight:600}.vz-sl input{flex:1 1 180px;accent-color:var(--accent)}.vz-sl b{color:var(--accent);font-family:'JetBrains Mono',monospace}
+.vz-outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.vz-out{padding:10px;border-radius:10px;background:var(--zone)}.vz-out span{display:block;font-size:12px;color:var(--mute)}.vz-out b{font-size:18px}
+.vz-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.vz-node{min-height:44px;padding:6px 12px;border-radius:10px;border:2px solid var(--accent);background:var(--sheet);color:var(--ink);font-weight:600;font-size:13px;cursor:pointer}.vz-node.on{background:var(--accent);color:#fff}
+.vz-arr{display:inline-flex;flex-direction:column;align-items:center;color:var(--mute);font-weight:700}.vz-arr small{font-weight:400;font-size:11px;max-width:110px;text-align:center}
+.vz-scroll{overflow-x:auto}.vz-t{border-collapse:collapse;width:100%;font-size:13px}.vz-t th,.vz-t td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}.vz-t th button{all:unset;cursor:pointer;font-weight:700;color:var(--accent)}.vz-t .on{background:var(--zone)}
+.vz-tl{display:flex;flex-direction:column;gap:6px}.vz-ev{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--zone);font-size:13px}
+.vz-ev.good{background:#ECFDF5}.vz-ev.bad{background:#FEF2F2}.vz-ev.warn{background:#FFFBEB}
+.vz-ev .lane{border-left:4px solid;padding-left:6px;font-weight:700;min-width:90px}.vz-ev .tm{font-family:'JetBrains Mono',monospace;color:var(--mute)}
+.vz-q{margin:0;font-weight:600}.vz-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.vz-opt{min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--sheet);color:var(--ink);text-align:left;cursor:pointer;font-size:14px}.vz-opt.ok{border-color:#059669;background:#ECFDF5}.vz-opt.no{border-color:#DC2626;background:#FEF2F2}
+.note{font-size:13px;color:var(--mute);padding:0 14px 12px}
+</style>
+<section class="card chat" aria-label="Chat">
+<div class="log" id="log" aria-live="polite"></div>
+<form class="ask" id="form">
+<textarea id="q" placeholder="Ask about this concept, a pipeline problem, or an interview question…" aria-label="Your question"></textarea>
+<button class="btn" id="send" type="submit">Ask</button>
+<button class="btn ghost" id="stop" type="button" hidden>Stop</button>
+<button class="btn ghost" id="clear" type="button">Clear</button>
+</form>
+<div class="note" id="note">Answers are written by Claude and can be wrong. Check important points against your book.</div>
+</section>
+</main>
+</div>
+</div>
+<script>
+{
+const D = [{"t": "Reliable, Scalable, and Maintainable Applications", "c": [{"n": "Reliability", "p": "6"}, {"n": "Hardware, software and human errors", "p": "7"}, {"n": "Describing Performance", "p": "13"}, {"n": "Approaches for Coping with Load", "p": "17"}, {"n": "Operability", "p": "19"}, {"n": "Evolvability", "p": "21"}]}, {"t": "Data Models and Query Languages", "c": [{"n": "Relational Model Versus Document Model", "p": "28"}, {"n": "The Object-Relational Mismatch", "p": "29"}, {"n": "Many-to-One and Many-to-Many", "p": "33"}, {"n": "Query Languages for Data", "p": "42"}, {"n": "MapReduce Querying", "p": "46"}, {"n": "Graph-Like Data Models", "p": "49"}]}, {"t": "Storage and Retrieval", "c": [{"n": "Hash Indexes", "p": "72"}, {"n": "SSTables and LSM-Trees", "p": "76"}, {"n": "B-Trees", "p": "79"}, {"n": "Transaction Processing or Analytics?", "p": "90"}, {"n": "Stars and Snowflakes", "p": "93"}, {"n": "Column-Oriented Storage", "p": "95"}]}, {"t": "Encoding and Evolution", "c": [{"n": "JSON, XML, and Binary Variants", "p": "114"}, {"n": "Thrift and Protocol Buffers", "p": "117"}, {"n": "Avro", "p": "122"}, {"n": "The Merits of Schemas", "p": "127"}, {"n": "Dataflow Through Databases", "p": "129"}, {"n": "Message-Passing Dataflow", "p": "136"}]}, {"t": "Replication", "c": [{"n": "Leaders and Followers", "p": "152"}, {"n": "Synchronous Versus Asynchronous", "p": "153"}, {"n": "Implementation of Replication Logs", "p": "158"}, {"n": "Problems with Replication Lag", "p": "161"}, {"n": "Multi-Leader Replication", "p": "168"}, {"n": "Leaderless Replication", "p": "177"}]}, {"t": "Partitioning", "c": [{"n": "Partitioning by Key Range", "p": "202"}, {"n": "Partitioning by Hash of Key", "p": "203"}, {"n": "Skewed Workloads and Hot Spots", "p": "205"}, {"n": "Secondary Indexes", "p": "206"}, {"n": "Rebalancing Partitions", "p": "209"}, {"n": "Parallel Query Execution", "p": "216"}]}, {"t": "Transactions", "c": [{"n": "The Meaning of ACID", "p": "223"}, {"n": "Read Committed", "p": "234"}, {"n": "Snapshot Isolation", "p": "237"}, {"n": "Preventing Lost Updates", "p": "242"}, {"n": "Write Skew and Phantoms", "p": "246"}, {"n": "Serializability", "p": "251"}]}, {"t": "The Trouble with Distributed Systems", "c": [{"n": "Faults and Partial Failures", "p": "274"}, {"n": "Unreliable Networks", "p": "277"}, {"n": "Timeouts and Unbounded Delays", "p": "281"}, {"n": "Unreliable Clocks", "p": "287"}, {"n": "Process Pauses", "p": "295"}, {"n": "Byzantine Faults", "p": "304"}]}, {"t": "Consistency and Consensus", "c": [{"n": "Linearizability", "p": "324"}, {"n": "Ordering and Causality", "p": "339"}, {"n": "Total Order Broadcast", "p": "348"}, {"n": "Two-Phase Commit", "p": "354"}, {"n": "Fault-Tolerant Consensus", "p": "364"}, {"n": "Coordination Services", "p": "370"}]}, {"t": "Batch Processing", "c": [{"n": "The Unix Philosophy", "p": "394"}, {"n": "MapReduce Job Execution", "p": "399"}, {"n": "Reduce-Side Joins", "p": "403"}, {"n": "Map-Side Joins", "p": "408"}, {"n": "The Output of Batch Workflows", "p": "411"}, {"n": "Materialization of Intermediate State", "p": "419"}]}, {"t": "Stream Processing", "c": [{"n": "Partitioned Logs", "p": "446"}, {"n": "Change Data Capture", "p": "454"}, {"n": "Event Sourcing", "p": "457"}, {"n": "Reasoning About Time", "p": "468"}, {"n": "Stream Joins", "p": "472"}, {"n": "Fault Tolerance", "p": "476"}]}, {"t": "The Future of Data Systems", "c": [{"n": "Data Integration", "p": "490"}, {"n": "Batch and Stream Processing", "p": "494"}, {"n": "Unbundling Databases", "p": "499"}, {"n": "Designing Around Dataflow", "p": "504"}, {"n": "Aiming for Correctness", "p": "515"}, {"n": "Trust, but Verify", "p": "528"}]}];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let sample = null, busy = false, ctrl = null;
+let st = { ch: 0, co: 0, turns: [] };
+try { const s = JSON.parse(localStorage.getItem('delab-tutor') || 'null'); if (s && Array.isArray(s.turns)) st = s; } catch (e) {}
+const save = () => { try { localStorage.setItem('delab-tutor', JSON.stringify({ ch: st.ch, co: st.co, turns: st.turns.slice(-30) })); } catch (e) {} };
+
+
+const chSel = $('ch'), coSel = $('co');
+chSel.innerHTML = D.map((c, i) => '<option value="' + i + '">' + (i + 1) + '. ' + esc(c.t) + '</option>').join('');
+const fillCo = () => { coSel.innerHTML = D[st.ch].c.map((c, i) => '<option value="' + i + '">' + esc(c.n) + ' (p. ' + esc(c.p) + ')</option>').join(''); coSel.value = String(st.co); };
+const pin = () => { const c = D[st.ch], k = c.c[st.co]; $('pin').innerHTML = '<h2>' + esc(k.n) + '</h2><p>Chapter ' + (st.ch + 1) + ' · ' + esc(c.t) + ' · p. ' + esc(k.p) + '</p>'; };
+chSel.value = String(st.ch); fillCo(); pin();
+chSel.addEventListener('change', () => { st.ch = +chSel.value; st.co = 0; fillCo(); pin(); save(); });
+coSel.addEventListener('change', () => { st.co = +coSel.value; pin(); save(); });
+
+const ASKS = [
+  ['Show me visually', 'Explain this concept with an interactive visual, then a short explanation of what the visual shows.'],
+  ['Explain it simply', 'Explain this concept simply, then give one concrete example.'],
+  ['Transit project example', 'Show how this concept applies to my Montréal transit reliability pipeline (STM GTFS-realtime → Azure lake → Spark/dbt → dashboard).'],
+  ['Quiz me', 'Quiz me with 3 short questions on this concept. Ask them one at a time and wait for my answer before giving the next.'],
+  ['Mock interview', 'Act as a data engineering interviewer. Ask me one question about this concept, wait for my answer, then grade it and show a strong answer.'],
+  ['SQL Server angle', 'Connect this concept to what I already know from SQL Server.'],
+  ['Common mistakes', 'What mistakes do junior data engineers make with this concept, and how do I avoid them?']
+];
+$('chips').innerHTML = ASKS.map((a, i) => '<button type="button" class="chip" data-i="' + i + '">' + esc(a[0]) + '</button>').join('');
+$('chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) ask(ASKS[+b.dataset.i][1]); });
+
+const system = () => {
+  const c = D[st.ch], k = c.c[st.co];
+  let s = 'You are the tutor inside DE Lab, a study app. The learner, Bkk, is a SQL developer in Montréal (strong SQL Server and C#, intermediate Python) preparing for a data engineering job in Canada by March 2027. Target stack: SQL, Python, Spark, Azure (primary), AWS S3, Databricks, dbt, Airflow, Kafka, Docker and CI/CD. He studies "Designing Data-Intensive Applications" (Kleppmann, 1st edition) chapter by chapter and builds a portfolio project: a Montréal transit reliability platform using STM GTFS-realtime data.\n'
+    + 'Answer any question he asks, about the book or about data engineering in general. Be direct, concise and accurate. Use short paragraphs or bullets and small code samples (SQL, PySpark, Python) when useful. Tie answers to real data engineering work and to interviews. Explain ideas in your own words and point to the chapter and section; do not reproduce long passages from the book. If you are not sure, say so.\n'
+    + 'VISUALS: the app can draw interactive visuals inside your answer. Include one (at most two) whenever a picture, chart, step-through or comparison helps, which is most explanations. Write it as a fenced code block whose language is viz, containing only valid JSON (double quotes, no comments, numbers as numbers). Supported types:\n'
+    + '{"type":"steps","title":"…","steps":[{"title":"…","text":"…"}]}  (a process step by step)\n'
+    + '{"type":"flow","title":"…","nodes":[{"id":"a","label":"short label","sub":"detail shown on tap","tone":"start|step|store|good|bad|warn"}],"edges":[{"from":"a","to":"b","label":"short"}]}  (pipelines, architectures, decision branches: one node can have several outgoing edges; labels under 20 characters; 3 to 10 nodes; use tone good for success outcomes and bad for failures)\n'
+    + '{"type":"bars","title":"…","unit":"ms","items":[{"label":"…","value":12,"note":"…"}]}  (compare quantities)\n'
+    + '{"type":"line","title":"…","xLabel":"…","yLabel":"…","x":["…"],"series":[{"name":"…","values":[1,2]}]}  (trend over time or a parameter)\n'
+    + '{"type":"slider","title":"…","label":"what the slider changes","ticks":["1","2","3"],"outputs":[{"label":"…","values":["…","…","…"]}],"notes":["…","…","…"]}  (what-if: one value per tick; compute them correctly)\n'
+    + '{"type":"compare","title":"…","columns":["","A","B"],"rows":[["aspect","…","…"]]}  (trade-off table)\n'
+    + '{"type":"timeline","title":"…","lanes":["T1","T2"],"events":[{"lane":"T1","t":"t1","text":"…","tone":"good|bad|warn"}]}  (concurrent events, race conditions, message flows)\n'
+    + '{"type":"quiz","q":"…","options":["…","…","…"],"answer":0,"why":"…"}  (check understanding; answer is the index)\n'
+    + 'Use realistic, internally consistent numbers. Prefer examples from his transit project. Put the visual right after a one or two sentence introduction, then explain what it shows.\n'
+    + 'He is currently on chapter ' + (st.ch + 1) + ' "' + c.t + '", concept "' + k.n + '" (p. ' + k.p + ' in his copy).';
+  if ($('ctx').checked) s += ' Focus your answers on this concept unless he asks about something else.';
+  return s;
+};
+
+const render = (streamText) => {
+  const log = $('log');
+  if (!st.turns.length && streamText === undefined) {
+    log.innerHTML = '<div class="empty"><h1>Ask the tutor</h1>Pick a chapter and concept on the left, then ask a question or tap a quick ask. The tutor knows which concept you are studying.</div>';
+    return;
+  }
+  log.innerHTML = st.turns.map((t, mi) => '<div class="msg ' + (t.role === 'user' ? 'me' : (t.err ? 'err' : 'ai')) + '">' + (t.role === 'user' ? esc(t.content) : md(t.content, 'm' + mi)) + '</div>').join('')
+    + (streamText !== undefined ? '<div class="msg ai">' + (streamText ? md(streamText, 's') : '<p>Thinking…</p>') + '</div>' : '');
+  log.scrollTop = log.scrollHeight;
+};
+
+const setBusy = (b) => { busy = b; $('send').disabled = b; $('stop').hidden = !b; };
+
+async function ask(text) {
+  text = String(text || '').trim();
+  if (!text || busy) return;
+  if (!sample) { st.turns.push({ role: 'user', content: text }, { role: 'assistant', content: 'The tutor cannot reach Claude in this view. Open DE Lab Tutor from claude.ai and allow it to ask Claude.', err: true }); render(); return; }
+  st.turns.push({ role: 'user', content: text }); save();
+  $('q').value = ''; setBusy(true); render('');
+  const turns = st.turns.filter((t) => !t.err).slice(-12).map((t) => ({ role: t.role, content: t.content }));
+  while (turns.length && turns[0].role !== 'user') turns.shift();
+  turns[0] = { role: 'user', content: system() + '\n\n---\n\n' + turns[0].content };
+  ctrl = new AbortController();
+  let partial = '';
+  try {
+    const r = await sample(turns, { onText: ({ text }) => { partial = text; render(text); }, signal: ctrl.signal, cache: false, modelTier: 'default' });
+    st.turns.push({ role: 'assistant', content: r.text + (r.truncated ? '\n\n(Answer cut off. Ask me to continue.)' : '') });
+  } catch (e) {
+    const code = e && e.code;
+    if (code === 'cancelled') st.turns.push({ role: 'assistant', content: (e.text || partial || '') + '\n\n(Stopped.)' });
+    else if (code === 'not_granted') st.turns.push({ role: 'assistant', content: 'Permission to ask Claude was not granted, so the tutor cannot answer.', err: true });
+    else if (code === 'rate_limited') st.turns.push({ role: 'assistant', content: 'Too many questions in a short time. Wait a minute and try again.', err: true });
+    else st.turns.push({ role: 'assistant', content: (e && e.text) ? e.text : 'Something went wrong: ' + ((e && e.message) || 'unknown error'), err: !(e && e.text) });
+  }
+  ctrl = null; setBusy(false); save(); render();
+}
+
+$('form').addEventListener('submit', (e) => { e.preventDefault(); ask($('q').value); });
+$('q').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask($('q').value); } });
+$('stop').addEventListener('click', () => { if (ctrl) ctrl.abort(); });
+$('clear').addEventListener('click', () => { if (busy) return; st.turns = []; save(); render(); });
+const COL = ['#4F46E5', '#0EA5E9', '#059669', '#D97706', '#DB2777', '#9333EA'];
+const TONE = { start: ['#4F46E5', '#EEF2FF', '#3730A3'], step: ['#0284C7', '#E0F2FE', '#075985'], store: ['#9333EA', '#F3E8FF', '#6B21A8'], good: ['#059669', '#ECFDF5', '#065F46'], bad: ['#DC2626', '#FEF2F2', '#991B1B'], warn: ['#D97706', '#FFFBEB', '#92400E'] };
+const KIND = { steps: ['Step by step', '#4F46E5'], flow: ['Diagram', '#0284C7'], bars: ['Comparison', '#059669'], line: ['Chart', '#D97706'], slider: ['What if', '#DB2777'], compare: ['Trade-offs', '#9333EA'], timeline: ['Timeline', '#0F766E'], quiz: ['Check yourself', '#DC2626'] };
+const VZ = {}, VS = {};
+const num = (v) => { const n = typeof v === 'number' ? v : parseFloat(v); return isFinite(n) ? n : 0; };
+const fmt = (n) => (Math.abs(n) >= 100 ? Math.round(n) : Math.round(n * 100) / 100).toLocaleString('en-CA');
+const head = (s) => (s.title ? '<div class="vz-h">' + esc(s.title) + '</div>' : '') + (s.caption ? '<p class="vz-cap">' + esc(s.caption) + '</p>' : '');
+const arr = (a) => (Array.isArray(a) ? a : []);
+const W = {
+  steps(s, st) {
+    const S = arr(s.steps), n = S.length, i = Math.min(st.i || 0, Math.max(0, n - 1));
+    return head(s) + '<div class="vz-prog"><span style="width:' + ((i + 1) / Math.max(1, n) * 100) + '%"></span></div><ol class="vz-st">' + S.map((x, k) => {
+      const c = COL[k % COL.length];
+      return '<li class="' + (k === i ? 'on' : (k < i ? 'done' : '')) + '"><button type="button" data-a="go" data-v="' + k + '"><span class="num" style="background:' + (k <= i ? c : '#E5E7EB') + ';color:' + (k <= i ? '#fff' : '#6B7280') + '">' + (k + 1) + '</span><span class="tt">' + esc(x.title || '') + '</span></button>' + (k === i ? '<p style="border-left-color:' + c + '">' + esc(x.text || '') + '</p>' : '') + '</li>';
+    }).join('') + '</ol><div class="vz-nav"><button type="button" class="vz-b" data-a="go" data-v="' + Math.max(0, i - 1) + '"' + (i === 0 ? ' disabled' : '') + '>← Back</button><button type="button" class="vz-b pri" data-a="go" data-v="' + Math.min(n - 1, i + 1) + '"' + (i >= n - 1 ? ' disabled' : '') + '>Next step →</button></div>';
+  },
+  bars(s, st) {
+    const it = arr(s.items), mx = Math.max(1e-9, ...it.map((o) => Math.abs(num(o.value)))), sel = st.i, notes = it.some((o) => o.note);
+    return head(s) + it.map((o, k) => '<button type="button" class="vz-bar' + (sel === k ? ' on' : '') + '" data-a="go" data-v="' + k + '"><span class="l">' + esc(o.label) + '</span><span class="t"><span style="width:' + Math.max(2, Math.abs(num(o.value)) / mx * 100).toFixed(1) + '%;background:' + COL[k % COL.length] + '"></span></span><span class="v">' + esc(fmt(num(o.value)) + (s.unit ? ' ' + s.unit : '')) + '</span></button>').join('')
+      + (notes ? (sel != null && it[sel] && it[sel].note ? '<p class="vz-note">' + esc(it[sel].note) + '</p>' : '<p class="vz-hint">Tap a bar for details.</p>') : '');
+  },
+  line(s, st) {
+    const X = arr(s.x), SR = arr(s.series), hid = st.h || {};
+    const vis = SR.filter((r) => !hid[r.name]);
+    const all = vis.flatMap((r) => arr(r.values).map(num));
+    let lo = Math.min(0, ...all), hi = Math.max(1, ...all); if (hi === lo) hi = lo + 1;
+    const L = 52, R = 14, T = 14, B = 34, w = 600, h = 260, pw = w - L - R, ph = h - T - B;
+    const px = (i) => L + (X.length > 1 ? i / (X.length - 1) * pw : pw / 2), py = (v) => T + ph - (v - lo) / (hi - lo) * ph;
+    let g = '';
+    for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, y = py(v); g += '<line x1="' + L + '" x2="' + (w - R) + '" y1="' + y + '" y2="' + y + '" class="vz-grid"/><text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end" class="vz-ax">' + esc(fmt(v)) + '</text>'; }
+    const step = Math.max(1, Math.ceil(X.length / 8));
+    X.forEach((x, i) => { if (i % step === 0 || i === X.length - 1) g += '<text x="' + px(i) + '" y="' + (h - 12) + '" text-anchor="middle" class="vz-ax">' + esc(x) + '</text>'; });
+    SR.forEach((r, k) => { if (hid[r.name]) return; const v = arr(r.values).map(num); g += '<polyline fill="none" stroke="' + COL[k % COL.length] + '" stroke-width="2.5" points="' + v.map((y, i) => px(i).toFixed(1) + ',' + py(y).toFixed(1)).join(' ') + '"/>' + v.map((y, i) => '<circle cx="' + px(i).toFixed(1) + '" cy="' + py(y).toFixed(1) + '" r="3.5" fill="' + COL[k % COL.length] + '"><title>' + esc(r.name + ' · ' + (X[i] ?? '') + ': ' + fmt(y)) + '</title></circle>').join(''); });
+    return head(s) + '<svg viewBox="0 0 ' + w + ' ' + h + '" class="vz-svg" role="img" aria-label="' + esc(s.title || 'chart') + '">' + g + '</svg>'
+      + (s.yLabel || s.xLabel ? '<p class="vz-hint">' + esc((s.yLabel ? 'Y: ' + s.yLabel : '') + (s.xLabel ? (s.yLabel ? ' · ' : '') + 'X: ' + s.xLabel : '')) + '</p>' : '')
+      + '<div class="vz-leg">' + SR.map((r, k) => '<button type="button" class="vz-b' + (hid[r.name] ? ' off' : '') + '" data-a="toggle" data-v="' + esc(r.name) + '"><i style="background:' + COL[k % COL.length] + '"></i>' + esc(r.name) + '</button>').join('') + '</div>';
+  },
+  slider(s, st) {
+    const t = arr(s.ticks), i = Math.min(st.i || 0, Math.max(0, t.length - 1));
+    return head(s) + '<label class="vz-sl"><span>' + esc(s.label || '') + '</span><input type="range" min="0" max="' + Math.max(0, t.length - 1) + '" value="' + i + '" data-a="range"><b>' + esc(t[i] ?? '') + '</b></label>'
+      + '<div class="vz-outs">' + arr(s.outputs).map((o) => '<div class="vz-out"><span>' + esc(o.label) + '</span><b>' + esc(arr(o.values)[i] ?? '') + '</b></div>').join('') + '</div>'
+      + (arr(s.notes)[i] ? '<p class="vz-note">' + esc(s.notes[i]) + '</p>' : '');
+  },
+  flow(s, st) {
+    const N = arr(s.nodes).slice(0, 14), E = arr(s.edges), sel = st.i;
+    const idx = {}; N.forEach((n, k) => { idx[n.id] = k; });
+    const lv = N.map(() => 0);
+    for (let r = 0; r < N.length; r++) E.forEach((e) => { const a = idx[e.from], b = idx[e.to]; if (a != null && b != null && a !== b && lv[b] < lv[a] + 1 && lv[a] + 1 < N.length) lv[b] = lv[a] + 1; });
+    const cols = []; N.forEach((n, k) => { (cols[lv[k]] = cols[lv[k]] || []).push(k); });
+    const BW = 158, BH = 64, GX = 78, GY = 26, P = 12;
+    const rows = Math.max(1, ...cols.map((c) => (c ? c.length : 0)));
+    const H = P * 2 + rows * BH + (rows - 1) * GY, Wd = P * 2 + cols.length * BW + (cols.length - 1) * GX;
+    const pos = {};
+    cols.forEach((c, ci) => { if (!c) return; const top = P + (H - P * 2 - (c.length * BH + (c.length - 1) * GY)) / 2; c.forEach((k, ri) => { pos[k] = { x: P + ci * (BW + GX), y: top + ri * (BH + GY) }; }); });
+    const tone = (n, k) => TONE[n.tone] || TONE[['start', 'step', 'store', 'step', 'good'][Math.min(4, lv[k])]];
+    let g = '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker></defs>';
+    E.forEach((e) => {
+      const a = idx[e.from], b = idx[e.to]; if (a == null || b == null || !pos[a] || !pos[b]) return;
+      const A = pos[a], B = pos[b]; const x1 = A.x + BW, y1 = A.y + BH / 2, x2 = B.x - 2, y2 = B.y + BH / 2;
+      const back = B.x <= A.x; const d = back ? 'M' + (A.x + BW / 2) + ' ' + (A.y + BH) + ' C ' + (A.x + BW / 2) + ' ' + (H) + ', ' + (B.x + BW / 2) + ' ' + H + ', ' + (B.x + BW / 2) + ' ' + (B.y + BH) : 'M' + x1 + ' ' + y1 + ' C ' + (x1 + GX / 2) + ' ' + y1 + ', ' + (x2 - GX / 2) + ' ' + y2 + ', ' + x2 + ' ' + y2;
+      g += '<path d="' + d + '" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#ah)"/>';
+      if (e.label) { const mx = back ? (A.x + B.x + BW) / 2 : (x1 + x2) / 2, my = back ? H - 8 : (y1 + y2) / 2; const t = String(e.label).slice(0, 22); const tw = t.length * 6.4 + 12; g += '<rect x="' + (mx - tw / 2) + '" y="' + (my - 10) + '" width="' + tw + '" height="20" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/><text x="' + mx + '" y="' + (my + 4) + '" text-anchor="middle" class="vz-el">' + esc(t) + '</text>'; }
+    });
+    N.forEach((n, k) => {
+      const p = pos[k]; if (!p) return; const c = tone(n, k), on = sel === k;
+      const words = String(n.label || '').split(/\s+/); const ln = ['']; words.forEach((w) => { if ((ln[ln.length - 1] + ' ' + w).trim().length > 18 && ln[ln.length - 1]) ln.push(w); else ln[ln.length - 1] = (ln[ln.length - 1] + ' ' + w).trim(); });
+      const L2 = ln.slice(0, 2); const ty = p.y + BH / 2 - (L2.length - 1) * 8 + 5;
+      g += '<g data-a="go" data-v="' + k + '" class="vz-n" tabindex="0" role="button" aria-label="' + esc(n.label) + '"><rect x="' + p.x + '" y="' + p.y + '" width="' + BW + '" height="' + BH + '" rx="12" fill="' + (on ? c[0] : c[1]) + '" stroke="' + c[0] + '" stroke-width="2.5"/>'
+        + L2.map((t, q) => '<text x="' + (p.x + BW / 2) + '" y="' + (ty + q * 16) + '" text-anchor="middle" class="vz-nt" fill="' + (on ? '#FFFFFF' : c[2]) + '">' + esc(t) + '</text>').join('') + '</g>';
+    });
+    const d = sel != null && N[sel] ? N[sel] : null, dc = d ? tone(d, sel) : null;
+    return head(s) + '<div class="vz-scroll"><svg viewBox="0 0 ' + Wd + ' ' + (H + 10) + '" width="' + Wd + '" class="vz-flowsvg" role="img" aria-label="' + esc(s.title || 'diagram') + '">' + g + '</svg></div>'
+      + (d ? '<p class="vz-note" style="border-left:4px solid ' + dc[0] + ';background:' + dc[1] + '"><b style="color:' + dc[2] + '">' + esc(d.label) + '</b><br>' + esc(d.sub || '') + '</p>' : '<p class="vz-hint">Tap a box to read what happens there.</p>');
+  },
+  compare(s, st) {
+    const C = arr(s.columns), sel = st.i;
+    const cell = (v, j) => '<td' + (j === sel ? ' class="on"' : '') + '>' + esc(v) + '</td>';
+    return head(s) + '<div class="vz-scroll"><table class="vz-t"><thead><tr>' + C.map((c, j) => '<th' + (j === sel ? ' class="on"' : '') + '>' + (j ? '<button type="button" data-a="go" data-v="' + j + '">' + esc(c) + '</button>' : esc(c)) + '</th>').join('') + '</tr></thead><tbody>'
+      + arr(s.rows).map((r) => '<tr>' + arr(r).map(cell).join('') + '</tr>').join('') + '</tbody></table></div><p class="vz-hint">Tap a column to highlight it.</p>';
+  },
+  timeline(s, st) {
+    const Ev = arr(s.events), n = Math.min(st.i || 0, Ev.length), lanes = arr(s.lanes);
+    const li = (l) => Math.max(0, lanes.indexOf(l));
+    return head(s) + '<div class="vz-tl">' + Ev.slice(0, n).map((e) => '<div class="vz-ev ' + esc(['good', 'bad', 'warn'].includes(e.tone) ? e.tone : '') + '"><span class="lane" style="border-color:' + COL[li(e.lane) % COL.length] + '">' + esc(e.lane || '') + '</span><span class="tm">' + esc(e.t ?? '') + '</span><span>' + esc(e.text || '') + '</span></div>').join('') + (n === 0 ? '<p class="vz-hint">Press Play to step through the events.</p>' : '') + '</div>'
+      + '<div class="vz-nav"><button type="button" class="vz-b" data-a="go" data-v="0">Reset</button><button type="button" class="vz-b pri" data-a="go" data-v="' + Math.min(Ev.length, n + 1) + '"' + (n >= Ev.length ? ' disabled' : '') + '>' + (n ? 'Next event' : 'Play') + ' (' + n + '/' + Ev.length + ')</button></div>';
+  },
+  quiz(s, st) {
+    const O = arr(s.options), p = st.i, a = num(s.answer);
+    return head(s) + '<p class="vz-q">' + esc(s.q || '') + '</p><div class="vz-opts">' + O.map((o, k) => '<button type="button" class="vz-opt' + (p != null ? (k === a ? ' ok' : (k === p ? ' no' : '')) : '') + '" data-a="pick" data-v="' + k + '">' + esc(o) + '</button>').join('') + '</div>'
+      + (p != null ? '<p class="vz-note">' + (p === a ? '<b>Correct.</b> ' : '<b>Not quite.</b> ') + esc(s.why || '') + '</p>' : '');
+  }
+};
+const widget = (key) => { const s = VZ[key]; const st = VS[key] || (VS[key] = {}); const k = KIND[s.type] || ['Visual', '#4F46E5']; try { return '<div class="vz-top" style="background:' + k[1] + '">' + k[0] + '</div><div class="vz-in">' + W[s.type](s, st) + '</div>'; } catch (e) { return '<p class="vz-hint">This visual could not be drawn.</p>'; } };
+const vizBlock = (body, key, open) => {
+  if (open) return '<div class="vz"><p class="vz-hint">Drawing the visual…</p></div>';
+  let s; try { s = JSON.parse(body); } catch (e) { return '<div class="vz"><p class="vz-hint">This visual could not be drawn.</p></div>'; }
+  if (!s || !W[s.type]) return '<div class="vz"><p class="vz-hint">This visual could not be drawn.</p></div>';
+  VZ[key] = s; return '<div class="vz" data-key="' + esc(key) + '">' + widget(key) + '</div>';
+};
+const md = (t, key) => {
+  const parts = String(t).split(/```/);
+  return parts.map((p, i) => {
+    if (i % 2) {
+      const lang = (/^([a-zA-Z0-9_+-]*)\n/.exec(p) || [, ''])[1].toLowerCase();
+      const body = p.replace(/^[a-zA-Z0-9_+-]*\n/, '');
+      if (lang === 'viz') return vizBlock(body, (key || 'x') + '-' + i, i === parts.length - 1);
+      return '<pre><code>' + esc(body.replace(/\n$/, '')) + '</code></pre>';
+    }
+    const lines = esc(p).split('\n'); let html = '', list = false;
+    for (const raw of lines) {
+      const l = raw.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[\s(])\*([^*\s][^*]*)\*(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>').replace(/^#{1,4}\s+(.*)$/, '<strong>$1</strong>');
+      const li = /^\s*(?:[-*]|\d+\.)\s+(.*)$/.exec(l);
+      if (li) { if (!list) { html += '<ul>'; list = true; } html += '<li>' + li[1] + '</li>'; continue; }
+      if (list) { html += '</ul>'; list = false; }
+      if (l.trim()) html += '<p>' + l + '</p>';
+    }
+    return html + (list ? '</ul>' : '');
+  }).join('');
+};
+const vzUpdate = (el) => { const key = el.dataset.key; if (key && VZ[key]) el.innerHTML = widget(key); };
+$('log').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-a]'); const box = e.target.closest('.vz[data-key]'); if (!b || !box) return;
+  const st = VS[box.dataset.key] || (VS[box.dataset.key] = {});
+  if (b.dataset.a === 'go') st.i = +b.dataset.v;
+  else if (b.dataset.a === 'pick') { if (st.i == null) st.i = +b.dataset.v; }
+  else if (b.dataset.a === 'toggle') { st.h = st.h || {}; st.h[b.dataset.v] = !st.h[b.dataset.v]; }
+  vzUpdate(box);
+});
+$('log').addEventListener('input', (e) => {
+  const r = e.target; if (r.dataset.a !== 'range') return; const box = r.closest('.vz[data-key]'); if (!box) return;
+  (VS[box.dataset.key] || (VS[box.dataset.key] = {})).i = +r.value; vzUpdate(box);
+  const nr = box.querySelector('input[data-a="range"]'); if (nr) nr.focus();
+});
+
+render();
+
+let tries = 0;
+const connect = () => {
+  if (window.claude && window.claude.use) {
+    window.claude.use('sample').then((s) => { sample = s; if (!s) $('note').textContent = 'The tutor cannot reach Claude in this view.'; }).catch(() => { $('note').textContent = 'The tutor cannot reach Claude in this view.'; });
+  } else if (++tries < 20) setTimeout(connect, 250);
+  else $('note').textContent = 'Open this page on claude.ai to use the tutor.';
+};
+connect();
+}
+</script>
+</body>
+</html>

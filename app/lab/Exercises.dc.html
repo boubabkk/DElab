@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DE Lab — GitHub exercises</title>
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5FA}
+a{color:#3B4FD8}a:hover{color:#26339A}
+button{font:inherit;cursor:pointer}
+@media (max-width: 900px){
+.app-root{flex-direction:column !important;flex-wrap:nowrap !important}
+.app-nav{flex:none !important;width:100% !important;box-sizing:border-box !important;flex-direction:row !important;align-items:center !important;overflow-x:auto !important;padding:8px 10px !important;gap:4px !important;position:sticky;top:0;z-index:20}
+.app-nav a{white-space:nowrap;flex:none;padding:0 12px !important}
+.app-nav .nav-brand{padding:0 8px 0 2px !important;flex:none}
+.app-nav .nav-extra{display:none !important}
+.app-body{flex:1 1 auto !important;width:100% !important}
+.side-panel{flex:1 1 100% !important;max-width:none !important;border-right:0 !important;border-bottom:1px solid #E5E7EB;max-height:280px;overflow-y:auto}
+.main-pane{padding:16px !important}
+.pane-pad{padding:16px !important}
+}
+@media (max-width: 600px){
+h1{font-size:22px !important;line-height:1.25}
+.main-pane section{padding:16px !important}
+.hide-sm{display:none !important}
+}
+</style>
+</helmet>
+<div class="app-root" style="min-height: 1100px; display: flex; flex-wrap: wrap; background: #F4F5FA; font-family: Inter, system-ui, sans-serif; color: #111827">
+<nav aria-label="App" class="app-nav" style="flex: 0 0 220px; box-sizing: border-box; background: #111827; color: #E5E7EB; padding: 20px 14px; display: flex; flex-direction: column; gap: 6px">
+<div class="nav-brand" style="display: flex; align-items: center; gap: 10px; padding: 0 8px 18px">
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#6366F1"></rect><path d="M9 21V9h7a4 4 0 010 8H9" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; color: #FFFFFF">DE Lab</span>
+</div>
+<a href="Projects.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; color: #D1D5DB; text-decoration: none; font-size: 14px">Projects</a>
+<a href="Transit.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px 0 26px; border-radius: 10px; color: #D1D5DB; text-decoration: none; font-size: 14px">Montréal Transit</a>
+<a href="Book.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; color: #D1D5DB; text-decoration: none; font-size: 14px">Book</a>
+<a href="Challenge.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px 0 26px; border-radius: 10px; color: #D1D5DB; text-decoration: none; font-size: 14px">Book challenges</a>
+<a href="https://claude.ai/artifact/2zo393iaG2H8dFtnb4byuQ" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px 0 26px; border-radius: 10px; color: #A5B4FC; text-decoration: none; font-size: 14px; font-weight: 600">Book tutor (AI) ↗</a>
+<a href="SQL.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; color: #D1D5DB; text-decoration: none; font-size: 14px">SQL</a>
+<a href="SQLPractice.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px 0 26px; border-radius: 10px; color: #D1D5DB; text-decoration: none; font-size: 14px">SQL practice</a>
+<a href="Interview.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; color: #D1D5DB; text-decoration: none; font-size: 14px">Interview drill</a>
+<a href="Exercises.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; background: #1F2937; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px">GitHub exercises</a>
+</nav>
+
+<div class="app-body main-pane" style="flex: 999 1 900px; min-width: 0; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div>
+<div style="font-size: 13px; color: #6B7280">danielbeach/data-engineering-practice</div>
+<h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px">GitHub exercises</h1>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 8px 12px">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: #F59E0B"></span>
+<code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">C:\Users\aboub\source\repos\data-engineering-practice</code>
+<span style="color: #6B7280">not synced yet</span>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section aria-label="Exercise list" style="flex: 1 1 320px; max-width: 400px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; padding: 10px">
+<sc-for list="{{list}}" as="e" hint-placeholder-count="10">
+<button type="button" onClick="{{e.pick}}" style="{{e.style}}">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 8px; background: #F3F4F6; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">{{e.n}}</span>
+<span style="flex: 1; text-align: left"><span style="display: block; font-weight: 600; font-size: 14px">{{e.title}}</span><span style="display: block; font-size: 12px; color: #6B7280">{{e.tech}}</span></span>
+<span style="font-size: 12px; color: #6B7280">{{e.progress}}</span>
+</button>
+</sc-for>
+</section>
+
+<section aria-labelledby="ex" style="flex: 999 1 480px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div>
+<div style="font-size: 13px; color: #6B7280">Exercise {{cur.n}} · {{cur.tech}}</div>
+<h2 id="ex" style="margin: 4px 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 24px">{{cur.title}}</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #374151">{{cur.task}}</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px">
+<div style="border-radius: 12px; background: #EEF2FF; padding: 14px"><div style="font-size: 12px; font-weight: 700; color: #3730A3">DDIA link</div><div style="font-size: 14px; margin-top: 4px">{{cur.ddia}}</div></div>
+<div style="border-radius: 12px; background: #FEF3C7; padding: 14px"><div style="font-size: 12px; font-weight: 700; color: #92400E">Extra challenge</div><div style="font-size: 14px; margin-top: 4px">{{cur.extra}}</div></div>
+</div>
+<div>
+<h3 style="margin: 0 0 10px; font-size: 15px">Your steps <span style="font-weight: 500; color: #6B7280">· {{doneCount}} of 9</span></h3>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="9">
+<button type="button" onClick="{{s.toggle}}" style="{{s.style}}"><span style="{{s.box}}">{{s.mark}}</span><span style="flex: 1; text-align: left">{{s.text}}</span></button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; border-top: 1px solid #E5E7EB; padding-top: 16px">
+<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 0; background: #4F46E5; color: #FFFFFF; font-weight: 600">Ask Claude to review my main.py</button>
+<a href="Interview.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; color: #1F2937; font-weight: 600; text-decoration: none">Interview questions on this</a>
+</div>
+<p style="margin: 0; font-size: 12px; color: #6B7280">Folder: <code style="font-family: 'JetBrains Mono', monospace">Exercises\Exercise-{{cur.n}}\main.py</code></p>
+</section>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 0, done: {} }; }
+  renderVals() {
+    const E = [
+      ['Downloading files', 'Python · requests', 'Download 10 zip files over HTTP, keep each original filename, unzip the CSV and delete the zip. Some URIs are invalid on purpose.', 'Ch. 1 faults; Ch. 8 timeouts, p. 281', 'Async downloads with aiohttp, plus a manifest so reruns skip finished files'],
+      ['Web scraping and Pandas', 'Python · Pandas', 'Scrape the NOAA 2021 listing, pick the CSV with the latest modified time (ties alphabetical), and print every record tied for the highest HourlyDryBulbTemperature.', 'Ch. 2 schema-on-read', 'Only reprocess when the listing changed since the last run'],
+      ['Boto3 and S3', 'Python · AWS S3', 'Download wet.paths.gz from the commoncrawl bucket, read its first line, download that file and stream its lines to stdout.', 'Ch. 10 immutable inputs', 'Same interface for Azure Blob Storage, tested with Azurite'],
+      ['JSON to CSV', 'Python · json, csv', 'Find every JSON file in a ragged folder tree, flatten nested fields such as GeoJSON points, and write one CSV per file.', 'Ch. 4 encoding; Ch. 2 document model', 'Write Parquet with an explicit schema and fail on schema drift'],
+      ['Postgres data modeling', 'Python · PostgreSQL', 'Design CREATE TABLE scripts with types, keys and indexes for 3 CSVs, then load them with psycopg2.', 'Ch. 3 B-Trees, p. 79; Ch. 7 transactions', 'COPY into staging, then MERGE, rerunnable without duplicates'],
+      ['PySpark aggregation', 'PySpark', 'Read two zipped Divvy CSVs without unzipping and write 6 CSV reports, such as average trip duration per day.', 'Ch. 10 batch; Ch. 6 partitioning', 'Run it on Databricks and explain the query plan'],
+      ['PySpark functions', 'PySpark', 'Add source_file, file_date, brand, storage_ranking and a hashed primary_key using only built-in functions, no UDFs.', 'Ch. 3 sort order; Ch. 7 keys', 'Prove the key is unique, then upsert into a Delta table'],
+      ['DuckDB analytics', 'DuckDB', 'Create typed DDL for the electric-car CSV, load it, run 4 analytics and write counts by model year as Parquet partitioned by year.', 'Ch. 3 column storage', 'Benchmark CSV vs Parquet, partitioned vs not'],
+      ['Polars lazy computation', 'Polars', 'Lazy-read the Divvy June 2023 CSV, fix types, count rides per day, weekly stats, and the change vs the same day last week.', 'Ch. 10 dataflow engines', 'Same metrics in PySpark and DuckDB; compare results and speed'],
+      ['Great Expectations', 'GX · PostgreSQL', 'Add data quality checks to an existing pipeline so trips with impossible durations stop the run.', 'Ch. 12 "Trust, but Verify", p. 528', 'Quarantine bad rows instead of failing the whole batch']
+    ];
+    const S = ['Read the original README', 'Learn the concepts behind it', 'Link it to DDIA', 'Implement it on your own', 'Get Claude\u2019s code review', 'Add tests', 'Write the README', 'Do the extra challenge', 'Extract a reusable component'];
+    const { sel, done } = this.state;
+    const mine = done[sel] || {};
+    const list = E.map((e, i) => {
+      const d = Object.keys(done[i] || {}).filter((k) => done[i][k]).length;
+      return {
+        n: String(i + 1), title: e[0], tech: e[1], progress: d + '/9',
+        pick: () => this.setState({ sel: i }),
+        style: 'display: flex; gap: 12px; align-items: center; width: 100%; min-height: 56px; padding: 8px 10px; border: 0; border-radius: 10px; color: #111827; background: ' + (i === sel ? '#EEF2FF' : 'transparent')
+      };
+    });
+    const steps = S.map((text, k) => ({
+      text, mark: mine[k] ? '✓' : '',
+      toggle: () => this.setState({ done: { ...done, [sel]: { ...mine, [k]: !mine[k] } } }),
+      style: 'display: flex; gap: 12px; align-items: center; min-height: 44px; padding: 6px 12px; border-radius: 10px; border: 1px solid #E5E7EB; font-size: 14px; color: ' + (mine[k] ? '#6B7280' : '#111827') + '; background: ' + (mine[k] ? '#F9FAFB' : '#FFFFFF'),
+      box: 'flex: none; width: 22px; height: 22px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; color: #FFFFFF; background: ' + (mine[k] ? '#059669' : '#FFFFFF') + '; border: 2px solid ' + (mine[k] ? '#059669' : '#9CA3AF')
+    }));
+    const e = E[sel];
+    return {
+      list, steps,
+      cur: { n: String(sel + 1), title: e[0], tech: e[1], task: e[2], ddia: e[3], extra: e[4] },
+      doneCount: String(Object.keys(mine).filter((k) => mine[k]).length)
+    };
+  }
+}
+</script>
+</body>
+</html>

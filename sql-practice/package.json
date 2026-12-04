@@ -1,0 +1,11 @@
+{
+  "name": "delab-sql-practice",
+  "private": true,
+  "description": "SQL practice questions for DE Lab, verified on PostgreSQL (PGlite)",
+  "scripts": {
+    "test": "node tests/harness.cjs topics/t1.js topics/t2.js topics/t3.js topics/t4.js topics/t5.js topics/t6.js topics/t7.js topics/t8.js topics/t9.js topics/t10.js"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.1"
+  }
+}
