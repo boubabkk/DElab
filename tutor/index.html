@@ -89,8 +89,11 @@ select{width:100%;min-height:44px;padding:0 10px;border-radius:10px;border:1px s
 .msg.err{align-self:flex-start;background:#FEF2F2;color:#991B1B}
 .empty{margin:auto;text-align:center;color:var(--mute);max-width:440px;font-size:15px}
 .empty h1{font:700 clamp(24px,3vw,32px)/1.1 'Space Grotesk',sans-serif;color:var(--ink);margin:0 0 8px;text-wrap:balance}
-.ask{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line);align-items:flex-end;flex-wrap:wrap}
-.ask textarea{flex:1 1 260px;min-height:48px;max-height:200px;resize:vertical;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);font-size:16px}
+.ask{display:flex;gap:10px;padding:16px;border-top:2px solid #C7D2FE;background:#EEF2FF;align-items:flex-end;flex-wrap:wrap}
+.ask textarea{flex:1 1 260px;min-height:72px;max-height:220px;resize:vertical;padding:14px;border-radius:12px;border:2px solid #818CF8;background:#FFFFFF;color:var(--ink);font-size:16px;box-shadow:0 2px 6px rgba(79,70,229,.12)}
+.ask textarea::placeholder{color:#6366F1;opacity:.8}
+.ask textarea:focus{outline:none;border-color:#4F46E5;box-shadow:0 0 0 4px rgba(79,70,229,.25)}
+.ask-l{flex:1 0 100%;font-size:13px;font-weight:700;color:#3730A3;margin:0 0 -4px}
 .btn{min-height:48px;padding:0 18px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn:disabled{opacity:.5;cursor:default}
@@ -131,6 +134,7 @@ select{width:100%;min-height:44px;padding:0 10px;border-radius:10px;border:1px s
 <section class="card chat" aria-label="Chat">
 <div class="log" id="log" aria-live="polite"></div>
 <form class="ask" id="form">
+<label class="ask-l" for="q">Your question</label>
 <textarea id="q" placeholder="Ask about this concept, a pipeline problem, or an interview question…" aria-label="Your question"></textarea>
 <button class="btn" id="send" type="submit">Ask</button>
 <button class="btn ghost" id="stop" type="button" hidden>Stop</button>
