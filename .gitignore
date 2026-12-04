@@ -5,3 +5,5 @@ topics/*.cjs
 .DS_Store
 Thumbs.db
 dist/
+test-results/
+playwright-report/
