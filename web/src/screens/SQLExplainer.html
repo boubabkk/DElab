@@ -1,0 +1,121 @@
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.code-pane{overflow-x:auto}
+@media (max-width: 640px){
+.code-pane{font-size:12px !important;padding:10px 0 !important;border-right:0 !important}
+.viz-pane{padding:12px !important}
+.ex-head,.ex-tabs,.ex-foot{padding-left:12px !important;padding-right:12px !important}
+.ex-caption{font-size:14px !important}
+}
+</style>
+</helmet>
+<section aria-label="SQL explainer" style="{{rootStyle}}">
+<div class="ex-head" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid {{th.border}}">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 9px; height: 9px; border-radius: 50%; background: #3B82F6"></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: {{th.text}}">{{ex.file}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: {{th.muted}}">{{ex.tag}}</span>
+<span style="font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: {{th.badgeBg}}; color: {{th.badge}}">SQL</span>
+<div role="group" aria-label="Theme" style="display: flex; padding: 3px; border-radius: 10px; background: {{th.toggleBg}}; gap: 3px">
+<sc-for list="{{themes}}" as="m" hint-placeholder-count="2">
+<button type="button" onClick="{{m.pick}}" aria-pressed="{{m.pressed}}" style="{{m.style}}">{{m.name}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div role="tablist" aria-label="Concepts" class="ex-tabs" style="display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 18px; border-bottom: 1px solid {{th.border}}">
+<sc-for list="{{concepts}}" as="c" hint-placeholder-count="6">
+<button type="button" role="tab" onClick="{{c.pick}}" style="{{c.style}}">{{c.name}}</button>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap">
+<div class="code-pane" style="flex: 1 1 320px; min-width: 0; padding: 16px 0; border-right: 1px solid {{th.border}}; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; line-height: 1.5">
+<sc-for list="{{code}}" as="ln" hint-placeholder-count="5">
+<div style="{{ln.style}}"><span style="display: inline-block; width: 22px; color: {{th.muted}}; text-align: right; margin-right: 14px">{{ln.n}}</span><sc-for list="{{ln.toks}}" as="tk" hint-placeholder-count="4"><span style="{{tk.s}}">{{tk.t}}</span></sc-for></div>
+</sc-for>
+</div>
+
+<div class="viz-pane" style="flex: 2 1 480px; min-width: 0; padding: 18px; display: flex; flex-direction: column; gap: 18px; overflow-x: auto">
+<sc-if value="{{isJoin}}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; width: {{geo.w}}px; height: {{vizH}}px; margin: 0 auto">
+<svg width="{{geo.w}}" height="{{vizH}}" style="position: absolute; left: 0; top: 0" aria-hidden="true">
+<sc-for list="{{links}}" as="k" hint-placeholder-count="2"><line x1="{{geo.tw}}" y1="{{k.y1}}" x2="{{geo.rx}}" y2="{{k.y2}}" style="{{k.s}}"></line></sc-for>
+</svg>
+<div style="position: absolute; left: 0; top: 0; width: {{geo.tw}}px">
+<div style="height: 24px; text-align: center; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 15px; color: {{th.text}}">{{tl.name}}</div>
+<div style="height: 20px; margin-bottom: 6px; display: flex; gap: 6px"><sc-for list="{{tl.cols}}" as="h" hint-placeholder-count="2"><span style="width: {{geo.cw}}px; text-align: center; font-size: 12px; color: {{th.muted}}">{{h}}</span></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><sc-for list="{{tl.rows}}" as="r" hint-placeholder-count="4"><div style="display: flex; gap: 6px"><sc-for list="{{r.cells}}" as="v" hint-placeholder-count="2"><span style="{{r.s}}">{{v}}</span></sc-for></div></sc-for></div>
+</div>
+<div style="position: absolute; left: {{geo.rx}}px; top: 0; width: {{geo.tw}}px">
+<div style="height: 24px; text-align: center; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 15px; color: {{th.text}}">{{tr.name}}</div>
+<div style="height: 20px; margin-bottom: 6px; display: flex; gap: 6px"><sc-for list="{{tr.cols}}" as="h" hint-placeholder-count="2"><span style="width: {{geo.cw}}px; text-align: center; font-size: 12px; color: {{th.muted}}">{{h}}</span></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><sc-for list="{{tr.rows}}" as="r" hint-placeholder-count="3"><div style="display: flex; gap: 6px"><sc-for list="{{r.cells}}" as="v" hint-placeholder-count="2"><span style="{{r.s}}">{{v}}</span></sc-for></div></sc-for></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isGroup}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: {{geo.gg}}px; justify-content: center; align-items: flex-start">
+<div style="width: {{geo.tw}}px">
+<div style="height: 24px; text-align: center; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 15px; color: {{th.text}}">{{tl.name}}</div>
+<div style="height: 20px; margin-bottom: 6px; display: flex; gap: 6px"><sc-for list="{{tl.cols}}" as="h" hint-placeholder-count="2"><span style="width: {{geo.cw}}px; text-align: center; font-size: 12px; color: {{th.muted}}">{{h}}</span></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><sc-for list="{{tl.rows}}" as="r" hint-placeholder-count="6"><div style="display: flex; gap: 6px"><sc-for list="{{r.cells}}" as="v" hint-placeholder-count="2"><span style="{{r.s}}">{{v}}</span></sc-for></div></sc-for></div>
+</div>
+<div style="width: {{geo.gw}}px">
+<div style="height: 24px; text-align: center; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 15px; color: {{th.text}}">groups</div>
+<div style="height: 20px; margin-bottom: 6px; display: flex; justify-content: space-between; padding: 0 12px; font-size: 12px; color: {{th.muted}}"><span>city</span><span>{{aggLabel}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<div style="{{g.s}}">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; min-width: 56px">{{g.key}}</span>
+<span style="display: flex; gap: 4px; flex: 1"><sc-for list="{{g.chips}}" as="ch" hint-placeholder-count="2"><span style="{{g.chipS}}">{{ch}}</span></sc-for></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 600">{{g.total}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isSingle}}" hint-placeholder-val="{{ false }}">
+<div style="margin: 0 auto">
+<div style="height: 24px; text-align: center; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 15px; color: {{th.text}}">{{tl.name}}</div>
+<div style="height: 20px; margin-bottom: 6px; display: flex; gap: 6px"><sc-for list="{{tl.colsW}}" as="h" hint-placeholder-count="3"><span style="{{h.s}}">{{h.t}}</span></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><sc-for list="{{tl.rowsW}}" as="r" hint-placeholder-count="6"><div style="display: flex; gap: 6px"><sc-for list="{{r.cells}}" as="v" hint-placeholder-count="3"><span style="{{v.s}}">{{v.t}}</span></sc-for></div></sc-for></div>
+</div>
+</sc-if>
+
+<div style="margin: 0 auto; min-height: 90px">
+<div style="height: 24px; text-align: center; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 15px; color: {{th.text}}">result</div>
+<div style="height: 20px; margin-bottom: 6px; display: flex; gap: 6px; justify-content: center"><sc-for list="{{resCols}}" as="h" hint-placeholder-count="2"><span style="{{h.s}}">{{h.t}}</span></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: center"><sc-for list="{{res}}" as="r" hint-placeholder-count="2"><div style="display: flex; gap: 6px"><sc-for list="{{r.cells}}" as="v" hint-placeholder-count="2"><span style="{{v.s}}">{{v.t}}</span></sc-for></div></sc-for></div>
+<sc-if value="{{resEmpty}}" hint-placeholder-val="{{ false }}"><div style="text-align: center; font-size: 13px; color: {{th.muted}}">no rows yet</div></sc-if>
+</div>
+</div>
+</div>
+
+<div class="ex-foot" style="border-top: 1px solid {{th.border}}; padding: 14px 18px; display: flex; flex-direction: column; gap: 12px">
+<p aria-live="polite" class="ex-caption" style="margin: 0; min-height: 44px; font-size: 16px; line-height: 1.45; color: {{th.caption}}"><span style="font-weight: 700; color: {{th.accent}}">Step {{stepN}} of {{stepTotal}} ·</span> {{caption}}</p>
+<div style="display: flex; gap: 3px" aria-hidden="true">
+<sc-for list="{{bar}}" as="b" hint-placeholder-count="10"><span onClick="{{b.go}}" style="{{b.s}}"></span></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<button type="button" onClick="{{restart}}" aria-label="Restart" style="{{btn}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg></button>
+<button type="button" onClick="{{prev}}" aria-label="Previous step" style="{{btn}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<button type="button" onClick="{{toggle}}" aria-label="{{playLabel}}" style="{{playBtn}}">
+<sc-if value="{{playing}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg></sc-if>
+<sc-if value="{{paused}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></sc-if>
+</button>
+<button type="button" onClick="{{next}}" aria-label="Next step" style="{{btn}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+<button type="button" onClick="{{speedToggle}}" aria-label="Playback speed" style="{{btn}}; width: auto; padding: 0 12px; font-size: 13px; font-weight: 600">{{speedLabel}}</button>
+<span style="margin-left: auto; font-size: 12px; color: {{th.muted}}">{{ex.lesson}}</span>
+</div>
+</div>
+</section>

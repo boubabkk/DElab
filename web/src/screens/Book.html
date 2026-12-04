@@ -1,0 +1,159 @@
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5FA}
+a{color:#3B4FD8}a:hover{color:#26339A}
+button{font:inherit;cursor:pointer}
+@media (max-width: 900px){
+.app-root{flex-direction:column !important;flex-wrap:nowrap !important}
+.app-nav{flex:none !important;width:100% !important;box-sizing:border-box !important;flex-direction:row !important;align-items:center !important;overflow-x:auto !important;padding:8px 10px !important;gap:4px !important;position:sticky;top:0;z-index:20}
+.app-nav a{white-space:nowrap;flex:none;padding:0 12px !important}
+.app-nav .nav-brand{padding:0 8px 0 2px !important;flex:none}
+.app-nav .nav-extra{display:none !important}
+.app-body{flex:1 1 auto !important;width:100% !important}
+.side-panel{flex:1 1 100% !important;max-width:none !important;border-right:0 !important;border-bottom:1px solid #E5E7EB;max-height:280px;overflow-y:auto}
+.main-pane{padding:16px !important}
+.pane-pad{padding:16px !important}
+}
+@media (max-width: 600px){
+h1{font-size:22px !important;line-height:1.25}
+.main-pane section{padding:16px !important}
+.hide-sm{display:none !important}
+}
+</style>
+</helmet>
+<div class="app-body" style="flex: 999 1 900px; min-width: 0; display: flex; flex-wrap: wrap">
+<aside aria-label="Chapters" class="side-panel" style="flex: 0 1 300px; box-sizing: border-box; background: #FFFFFF; border-right: 1px solid #E5E7EB; padding: 22px 14px">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7280; padding: 0 8px">Designing Data-Intensive Applications</div>
+<div style="font-size: 12px; color: #6B7280; padding: 4px 8px 14px">1st edition · your copy</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{chapters}}" as="c" hint-placeholder-count="12">
+<button type="button" onClick="{{c.pick}}" style="{{c.style}}">
+<span style="font-weight: 600; color: #6B7280; width: 22px; flex: none">{{c.n}}</span>
+<span style="flex: 1; text-align: left">{{c.title}}</span>
+<span style="{{c.tagStyle}}">{{c.tag}}</span>
+</button>
+</sc-for>
+</div>
+</aside>
+
+<main class="main-pane" style="flex: 999 1 560px; min-width: 0; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div>
+<div style="font-size: 13px; color: #6B7280">Chapter {{ch.n}} · {{ch.part}}</div>
+<h1 style="margin: 4px 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 30px">{{ch.title}}</h1>
+<p style="margin: 0; font-size: 15px; color: #4B5563; max-width: 720px">{{ch.why}}</p>
+<a href="{{chHref}}" style="display: inline-flex; align-items: center; margin-top: 12px; min-height: 40px; padding: 0 14px; border-radius: 10px; background: #4F46E5; color: #FFFFFF; font-weight: 600; font-size: 14px; text-decoration: none">{{applyLabel}}</a>
+</div>
+
+<section aria-labelledby="figTitle" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 16px">
+<div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline">
+<div style="font-size: 12px; color: #6366F1; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase">Interactive figure · chapter {{ch.n}}</div>
+<div style="font-size: 12px; color: #6B7280">In your book: {{fig.ref}}</div>
+</div>
+<h2 id="figTitle" style="margin: 4px 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 22px">{{fig.title}}</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4B5563">{{fig.caption}}</p>
+</div>
+<sc-for list="{{fig.ranges}}" as="r" hint-placeholder-count="1">
+<label style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 14px; font-weight: 600">
+<span style="min-width: 220px">{{r.label}}</span>
+<input type="range" min="{{r.min}}" max="{{r.max}}" step="{{r.step}}" value="{{r.val}}" onChange="{{r.set}}" onInput="{{r.set}}" style="flex: 1 1 200px; min-width: 160px; accent-color: #4F46E5">
+<span style="min-width: 64px; font-family: 'JetBrains Mono', monospace; color: #4F46E5">{{r.show}}</span>
+</label>
+</sc-for>
+<sc-for list="{{fig.groups}}" as="gr" hint-placeholder-count="2">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="font-size: 12px; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 0.04em; min-width: 120px">{{gr.label}}</span>
+<sc-for list="{{gr.buttons}}" as="b" hint-placeholder-count="3"><button type="button" onClick="{{b.onClick}}" style="{{b.style}}">{{b.label}}</button></sc-for>
+</div>
+</sc-for>
+<sc-if value="{{hasStrip}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 14px; border-radius: 12px; background: #F9FAFB; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 14px; font-weight: 700">{{strip.title}}</div>
+<div style="position: relative; height: 64px; margin: 0 4px"><sc-for list="{{strip.marks}}" as="mk" hint-placeholder-count="3"><span style="{{mk.style}}">{{mk.t}}</span></sc-for></div>
+<div style="display: flex; align-items: flex-end; gap: 1px; height: 120px; margin: 0 4px; border-bottom: 2px solid #9CA3AF"><sc-for list="{{strip.cols}}" as="sc" hint-placeholder-count="20"><div style="{{sc.style}}"></div></sc-for></div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #6B7280; margin: 0 4px"><span>fastest</span><span>slowest</span></div>
+<p style="margin: 0; font-size: 13px; color: #4B5563">{{strip.note}}</p>
+</div>
+</sc-if>
+<sc-if value="{{hasBars}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 12px; background: #F9FAFB">
+<sc-for list="{{fig.bars}}" as="br" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px">
+<span style="flex: none; width: 210px; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700">{{br.label}}</span><span style="font-size: 12px; color: #4B5563; line-height: 1.4">{{br.sub}}</span></span>
+<div style="flex: 1; height: 22px; border-radius: 6px; background: #E5E7EB; overflow: hidden"><div style="height: 22px; width: {{br.w}}%; background: {{br.color}}; transition: width 0.3s"></div></div>
+<span style="flex: none; width: 110px; text-align: right; font-family: 'JetBrains Mono', monospace">{{br.text}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{hasNodes}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px">
+<sc-for list="{{fig.nodes}}" as="nd" hint-placeholder-count="3">
+<div style="border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 4px; {{nd.style}}">
+<div style="font-weight: 700; font-size: 14px">{{nd.title}}</div>
+<div style="font-size: 12px; opacity: 0.75; margin-bottom: 4px">{{nd.sub}}</div>
+<sc-for list="{{nd.lines}}" as="ln" hint-placeholder-count="3"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 3px 6px; border-radius: 6px; white-space: pre-wrap; word-break: break-word; {{ln.s}}">{{ln.t}}</div></sc-for>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{hasTimeline}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{fig.timeline}}" as="e" hint-placeholder-count="3">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 10px; font-size: 13px; {{e.style}}"><span style="font-weight: 700; min-width: 120px">{{e.who}}</span><span style="font-family: 'JetBrains Mono', monospace">{{e.text}}</span></div>
+</sc-for>
+</div>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px">
+<sc-for list="{{fig.readouts}}" as="o" hint-placeholder-count="3">
+<div style="border-radius: 12px; padding: 10px 12px; {{o.style}}"><div style="font-size: 12px; opacity: 0.8">{{o.label}}</div><div style="font-size: 17px; font-weight: 700; margin-top: 2px">{{o.value}}</div></div>
+</sc-for>
+</div>
+<p style="margin: 0; padding: 12px 14px; border-radius: 10px; background: #EEF2FF; font-size: 14px; line-height: 1.6; color: #1E1B4B"><strong>What you see:</strong> {{fig.insight}}</p>
+<p style="margin: 0; padding: 12px 14px; border-radius: 10px; background: #ECFDF5; font-size: 14px; line-height: 1.6; color: #064E3B"><strong>On the job:</strong> {{fig.job}}</p>
+<div style="background: #0B1020; border-radius: 12px; overflow: hidden">
+<div style="padding: 8px 14px; background: #141A2E; font-size: 12px; color: #9CA3AF; font-family: 'JetBrains Mono', monospace">{{fig.codeName}}</div>
+<div style="padding: 14px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.65; color: #E5E7EB; overflow-x: auto"><sc-for list="{{figCode}}" as="cl" hint-placeholder-count="4"><div style="white-space: pre; min-height: 1.65em"><sc-for list="{{cl.tk}}" as="tk" hint-placeholder-count="3"><span style="{{tk.s}}">{{tk.t}}</span></sc-for></div></sc-for></div>
+</div>
+</section>
+
+<section aria-labelledby="concepts">
+<h2 id="concepts" style="margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6B7280">Concepts in this chapter</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px">
+<sc-for list="{{sections}}" as="s" hint-placeholder-count="6">
+<button type="button" onClick="{{s.pick}}" style="{{s.style}}">
+<span style="font-weight: 600; font-size: 14px">{{s.name}}</span>
+<span style="font-size: 12px; color: #6B7280">p. {{s.page}} · {{s.meta}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="lesson" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; overflow: hidden">
+<div style="padding: 22px 24px 0">
+<div style="font-size: 12px; color: #6366F1; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase">Concept</div>
+<h2 id="lesson" style="margin: 4px 0 14px; font-family: 'Space Grotesk', sans-serif; font-size: 22px">{{concept.name}}</h2>
+<div role="tablist" aria-label="Lesson views" style="display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid #E5E7EB">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<button type="button" role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="padding: 22px 24px; font-size: 16px; line-height: 1.65; min-height: 150px">
+<sc-if value="{{hasLesson}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; white-space: pre-line">{{tabText}}</p>
+</sc-if>
+<sc-if value="{{noLesson}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; color: #6B7280">Lesson for this concept is written when you open it: plain explanation, the problem it solves, how it shows up in a pipeline, and the interview angle.</p>
+</sc-if>
+</div>
+<div style="padding: 16px 24px; background: #F9FAFB; border-top: 1px solid #E5E7EB; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<span style="font-size: 14px; font-weight: 600; margin-right: 6px">Practice this concept</span>
+<a href="{{chHref}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #4F46E5; color: #FFFFFF; font-weight: 600; text-decoration: none; font-size: 14px">Fix the pipeline</a>
+<a href="Interview.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #1F2937; font-weight: 600; text-decoration: none; font-size: 14px">5 interview questions</a>
+</div>
+</section>
+</main>
+</div>

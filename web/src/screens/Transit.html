@@ -1,0 +1,187 @@
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6F8}
+a{color:#0B5CAD}a:hover{color:#073B70}
+select{font:inherit}
+@media (max-width: 900px){
+.app-root{flex-direction:column !important;flex-wrap:nowrap !important}
+.app-nav{flex:none !important;width:100% !important;box-sizing:border-box !important;flex-direction:row !important;align-items:center !important;overflow-x:auto !important;padding:8px 10px !important;gap:4px !important;position:sticky;top:0;z-index:20}
+.app-nav a{white-space:nowrap;flex:none;padding:0 12px !important}
+.app-nav .nav-brand{padding:0 8px 0 2px !important;flex:none}
+.app-nav .nav-extra{display:none !important}
+.app-body{flex:1 1 auto !important;width:100% !important}
+.side-panel{flex:1 1 100% !important;max-width:none !important;border-right:0 !important;border-bottom:1px solid #E5E7EB;max-height:280px;overflow-y:auto}
+.main-pane{padding:16px !important}
+.pane-pad{padding:16px !important}
+}
+@media (max-width: 600px){
+h1{font-size:22px !important;line-height:1.25}
+.main-pane section{padding:16px !important}
+.hide-sm{display:none !important}
+}
+</style>
+</helmet>
+<div class="app-body" style="flex: 999 1 900px; min-width: 0">
+<div style="background: #FEF3C7; color: #92400E; border-bottom: 1px solid #FDE68A; padding: 10px 24px; font-size: 14px"><strong>Project P1 · target dashboard.</strong> This is what you will build by January 31. Values in [brackets] are placeholders until your pipeline runs. <a href="Projects.dc.html">See the plan and setup in Projects</a>.</div>
+
+<div style="min-height: 1360px; box-sizing: border-box; background: #F5F6F8; font-family: Inter, system-ui, sans-serif; color: #0F172A">
+<header style="background: #0F1B2D; color: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 12px">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#F59E0B"></rect><path d="M9 12h16v10H9z M11 25v-3 M23 25v-3 M9 17h16" stroke="#0F1B2D" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">Montréal Transit Reliability</div>
+<div style="font-size: 12px; color: #B8C4D6">How late STM buses really run, and why</div>
+</div>
+</div>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px; font-size: 14px; font-weight: 500">
+<a href="#" style="padding: 12px 14px; border-radius: 8px; background: #1E3350; color: #FFFFFF; text-decoration: none">Network</a>
+<a href="#" style="padding: 12px 14px; border-radius: 8px; color: #D5DEEA; text-decoration: none">Lines</a>
+<a href="#" style="padding: 12px 14px; border-radius: 8px; color: #D5DEEA; text-decoration: none">Stops</a>
+<a href="#" style="padding: 12px 14px; border-radius: 8px; color: #D5DEEA; text-decoration: none">BIXI impact</a>
+<a href="#" style="padding: 12px 14px; border-radius: 8px; color: #D5DEEA; text-decoration: none">Pipeline</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px; background: #12324A; border: 1px solid #2E6B8F; padding: 6px 12px; border-radius: 999px">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: #34D399"></span>
+<span>Live · last event [hh:mm:ss] · stream lag [n] s</span>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1280px; margin: 0 auto; padding: 28px 24px 48px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div>
+<h1 style="margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700">Network reliability</h1>
+<p style="margin: 0; font-size: 15px; color: #475569">Actual arrivals from GTFS-realtime compared with the planned schedule, for every bus trip.</p>
+</div>
+<span style="font-size: 12px; font-weight: 600; color: #92400E; background: #FEF3C7; border: 1px solid #FCD34D; padding: 6px 10px; border-radius: 6px">Mockup · values in [brackets] and the heatmap shading are placeholders</span>
+</div>
+
+<form style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #475569">Line
+<select style="min-width: 200px; height: 44px; padding: 0 12px; border: 1px solid #CBD5E1; border-radius: 8px; background: #FFFFFF; color: #0F172A; font-size: 14px"><option>All bus lines</option><option>24 Sherbrooke</option><option>139 Pie-IX</option><option>165 Côte-des-Neiges</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #475569">Period
+<select style="min-width: 170px; height: 44px; padding: 0 12px; border: 1px solid #CBD5E1; border-radius: 8px; background: #FFFFFF; color: #0F172A; font-size: 14px"><option>Last 7 days</option><option>Last 30 days</option><option>Since launch</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #475569">Day type
+<select style="min-width: 150px; height: 44px; padding: 0 12px; border: 1px solid #CBD5E1; border-radius: 8px; background: #FFFFFF; color: #0F172A; font-size: 14px"><option>Weekdays</option><option>Weekends</option><option>All days</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #475569">Weather
+<select style="min-width: 150px; height: 44px; padding: 0 12px; border: 1px solid #CBD5E1; border-radius: 8px; background: #FFFFFF; color: #0F172A; font-size: 14px"><option>Any weather</option><option>Snow</option><option>Rain</option><option>Clear</option><option>Below −15 °C</option></select></label>
+</form>
+
+<section aria-label="Key numbers" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px">
+<div style="font-size: 13px; color: #475569">On-time arrivals</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600; margin-top: 6px">[x]%</div>
+<div style="font-size: 13px; color: #475569; margin-top: 4px">within 1 min early to 5 min late</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px">
+<div style="font-size: 13px; color: #475569">Median delay</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600; margin-top: 6px">[x] min</div>
+<div style="font-size: 13px; color: #475569; margin-top: 4px">p95: [x] min</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px">
+<div style="font-size: 13px; color: #475569">Buses reporting now</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600; margin-top: 6px">[n]</div>
+<div style="font-size: 13px; color: #475569; margin-top: 4px">of [n] scheduled in service</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px">
+<div style="font-size: 13px; color: #475569">Trips cancelled or missing</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600; margin-top: 6px">[n]</div>
+<div style="font-size: 13px; color: #475569; margin-top: 4px">scheduled but never seen</div>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+<section aria-labelledby="heat" style="flex: 3 1 620px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px">
+<h2 id="heat" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Median delay by line and hour</h2>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #475569">
+<span>on time</span>
+<span style="width: 18px; height: 12px; border-radius: 3px; background: #E8F1FB"></span>
+<span style="width: 18px; height: 12px; border-radius: 3px; background: #9CC3EA"></span>
+<span style="width: 18px; height: 12px; border-radius: 3px; background: #F2A65A"></span>
+<span style="width: 18px; height: 12px; border-radius: 3px; background: #C2410C"></span>
+<span>10+ min late</span>
+</div>
+</div>
+<div style="overflow-x: auto; margin-top: 18px">
+<div style="min-width: 600px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: grid; grid-template-columns: 150px repeat(19, minmax(0, 1fr)); gap: 3px; font-size: 11px; color: #475569">
+<span></span>
+<sc-for list="{{hours}}" as="h" hint-placeholder-count="19"><span style="text-align: center">{{h}}</span></sc-for>
+</div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 150px repeat(19, minmax(0, 1fr)); gap: 3px; align-items: center">
+<span style="font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.name}}</span>
+<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="19"><span style="{{c}}"></span></sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: #475569">Click a cell to open that line's stops for that hour. Rows sort by worst delay.</p>
+</section>
+
+<section aria-labelledby="pipe" style="flex: 2 1 340px; min-width: 0; background: #0F1B2D; color: #E2E8F0; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 id="pipe" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; color: #FFFFFF">Pipeline health</h2>
+<p style="margin: 0; font-size: 13px; color: #B8C4D6">The data engineering behind the numbers, live.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #16263D; border-radius: 10px; padding: 14px"><div style="font-size: 12px; color: #B8C4D6">Events / minute</div><div style="font-size: 22px; font-weight: 600; margin-top: 4px">[n]</div></div>
+<div style="background: #16263D; border-radius: 10px; padding: 14px"><div style="font-size: 12px; color: #B8C4D6">Stream lag</div><div style="font-size: 22px; font-weight: 600; margin-top: 4px">[n] s</div></div>
+<div style="background: #16263D; border-radius: 10px; padding: 14px"><div style="font-size: 12px; color: #B8C4D6">Late events today</div><div style="font-size: 22px; font-weight: 600; margin-top: 4px">[n]</div></div>
+<div style="background: #16263D; border-radius: 10px; padding: 14px"><div style="font-size: 12px; color: #B8C4D6">Quality checks</div><div style="font-size: 22px; font-weight: 600; margin-top: 4px">[n] / [n]</div></div>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+<li style="display: flex; justify-content: space-between; gap: 12px"><span>Bronze stream (Event Hubs → Delta)</span><span style="color: #34D399">running</span></li>
+<li style="display: flex; justify-content: space-between; gap: 12px"><span>GTFS schedule load (daily, SCD2)</span><span style="color: #34D399">ok · [hh:mm]</span></li>
+<li style="display: flex; justify-content: space-between; gap: 12px"><span>dbt gold models</span><span style="color: #34D399">ok · [hh:mm]</span></li>
+<li style="display: flex; justify-content: space-between; gap: 12px"><span>BIXI + weather join</span><span style="color: #FBBF24">retrying</span></li>
+</ul>
+</section>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<section aria-labelledby="worst" style="flex: 3 1 620px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<h2 id="worst" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Least reliable lines this week</h2>
+<a href="#" style="font-size: 14px; font-weight: 500">All lines</a>
+</div>
+<div style="overflow-x: auto; margin-top: 14px">
+<table style="width: 100%; min-width: 600px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; color: #475569; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em">
+<th style="padding: 10px 12px; border-bottom: 1px solid #E2E8F0">Line</th>
+<th style="padding: 10px 12px; border-bottom: 1px solid #E2E8F0; text-align: right">On time</th>
+<th style="padding: 10px 12px; border-bottom: 1px solid #E2E8F0; text-align: right">Median delay</th>
+<th style="padding: 10px 12px; border-bottom: 1px solid #E2E8F0; text-align: right">Worst hour</th>
+<th style="padding: 10px 12px; border-bottom: 1px solid #E2E8F0; text-align: right">In snow</th>
+</tr></thead>
+<tbody>
+<tr><td style="padding: 12px; border-bottom: 1px solid #F1F5F9; font-weight: 500">[line]</td><td style="padding: 12px; border-bottom: 1px solid #F1F5F9; text-align: right">[x]%</td><td style="padding: 12px; border-bottom: 1px solid #F1F5F9; text-align: right">[x] min</td><td style="padding: 12px; border-bottom: 1px solid #F1F5F9; text-align: right">[hh]:00</td><td style="padding: 12px; border-bottom: 1px solid #F1F5F9; text-align: right">[x] min</td></tr>
+<tr><td style="padding: 12px; border-bottom: 1px solid #F1F5F9; font-weight: 500">[line]</td><td style="padding: 12px; border-bottom: 1px solid #F1F5F9; text-align: right">[x]%</td><td style="padding: 12px; border-bottom: 1px solid #F1F5F9; text-align: right">[x] min</td><td style="padding: 12px; border-bottom: 1px solid #F1F5F9; text-align: right">[hh]:00</td><td style="padding: 12px; border-bottom: 1px solid #F1F5F9; text-align: right">[x] min</td></tr>
+<tr><td style="padding: 12px; font-weight: 500">[line]</td><td style="padding: 12px; text-align: right">[x]%</td><td style="padding: 12px; text-align: right">[x] min</td><td style="padding: 12px; text-align: right">[hh]:00</td><td style="padding: 12px; text-align: right">[x] min</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="bixi" style="flex: 2 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 id="bixi" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">When buses run late, do riders switch to BIXI?</h2>
+<p style="margin: 0; font-size: 14px; color: #334155">Bikes taken from stations within 300 m of a stop, in the 30 minutes after a delay of 10+ min, compared with normal days.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #F5F6F8; border-radius: 10px; padding: 14px"><div style="font-size: 12px; color: #475569">After a long delay</div><div style="font-size: 22px; font-weight: 600; margin-top: 4px">[n] bikes</div></div>
+<div style="background: #F5F6F8; border-radius: 10px; padding: 14px"><div style="font-size: 12px; color: #475569">Normal baseline</div><div style="font-size: 22px; font-weight: 600; margin-top: 4px">[n] bikes</div></div>
+</div>
+<p style="margin: 0; font-size: 12px; color: #475569">BIXI runs April to November; this panel pauses in winter.</p>
+</section>
+</div>
+
+<footer style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; color: #475569; border-top: 1px solid #E2E8F0; padding-top: 16px">
+<span>Data: Société de transport de Montréal, GTFS and GTFS-realtime (CC BY 4.0) · BIXI Montréal GBFS · weather data</span>
+<a href="#">Methodology</a>
+<a href="#">Architecture and code on GitHub</a>
+<span>Built by Aboubacar Konde</span>
+</footer>
+</main>
+</div>
+</div>

@@ -1,0 +1,169 @@
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5FA}
+a{color:#3B4FD8}a:hover{color:#26339A}
+button,textarea{font:inherit}
+button{cursor:pointer}
+@media (max-width: 900px){
+.app-root{flex-direction:column !important;flex-wrap:nowrap !important}
+.app-nav{flex:none !important;width:100% !important;box-sizing:border-box !important;flex-direction:row !important;align-items:center !important;overflow-x:auto !important;padding:8px 10px !important;gap:4px !important;position:sticky;top:0;z-index:20}
+.app-nav a{white-space:nowrap;flex:none;padding:0 12px !important}
+.app-nav .nav-brand{padding:0 8px 0 2px !important;flex:none}
+.app-nav .nav-extra{display:none !important}
+.app-body{flex:1 1 auto !important;width:100% !important}
+.side-panel{flex:1 1 100% !important;max-width:none !important;border-right:0 !important;border-bottom:1px solid #E5E7EB;max-height:280px;overflow-y:auto}
+.main-pane{padding:16px !important}
+.pane-pad{padding:16px !important}
+}
+@media (max-width: 600px){
+h1{font-size:22px !important;line-height:1.25}
+.main-pane section{padding:16px !important}
+.hide-sm{display:none !important}
+}
+</style>
+</helmet>
+<div class="app-body" style="flex: 999 1 900px; min-width: 0; display: flex; flex-wrap: wrap">
+<aside aria-label="Topics" class="side-panel" style="flex: 0 1 290px; box-sizing: border-box; background: #FFFFFF; border-right: 1px solid #E5E7EB; padding: 22px 14px; display: flex; flex-direction: column; gap: 4px">
+<div style="padding: 0 8px 12px">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7280">10 topics · {{qCount}} questions · {{totalCount}} ways</div>
+<div style="font-size: 13px; margin-top: 6px"><strong>{{doneCount}}</strong> solved · <strong>{{dueCount}}</strong> due for review</div>
+<div style="height: 6px; border-radius: 3px; background: #E5E7EB; margin-top: 8px; overflow: hidden"><div style="{{bar}}"></div></div>
+</div>
+<sc-for list="{{topics}}" as="t" hint-placeholder-count="10">
+<button type="button" onClick="{{t.pick}}" style="{{t.style}}">
+<span style="width: 22px; flex: none; font-weight: 700; color: #6B7280">{{t.n}}</span>
+<span style="flex: 1; text-align: left">{{t.name}}</span>
+<span style="font-size: 12px; color: #6B7280">{{t.count}}</span>
+</button>
+</sc-for>
+</aside>
+
+<main class="main-pane" style="flex: 999 1 600px; min-width: 0; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px">
+<div>
+<div style="font-size: 13px; color: #6B7280">Topic {{topic.n}} · {{topic.name}} · {{topic.ref}}</div>
+<h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px">{{qTitle}}</h1>
+<div style="font-size: 14px; font-weight: 600; color: #4F46E5; margin-top: 2px">{{qPos}}</div>
+</div>
+<div role="group" aria-label="Dialect" style="display: flex; padding: 4px; border-radius: 12px; background: #E5E7EB; gap: 4px">
+<sc-for list="{{dialects}}" as="d" hint-placeholder-count="2">
+<button type="button" onClick="{{d.pick}}" style="{{d.style}}">{{d.name}}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; padding: 12px 16px">
+<span style="font-size: 13px; font-weight: 600; color: #374151">Difficulty</span>
+<div style="display: flex; gap: 4px" aria-hidden="true">
+<sc-for list="{{diffBars}}" as="b" hint-placeholder-count="10"><span style="{{b}}"></span></sc-for>
+</div>
+<span style="font-size: 13px; color: #4B5563">{{diffLabel}}</span>
+<span style="margin-left: auto; font-size: 13px; font-weight: 600; color: {{solvedColor}}">{{solvedText}}</span>
+</div>
+
+<section aria-labelledby="task" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 id="task" style="margin: 0; font-size: 18px; line-height: 1.45">{{ex.q}}</h2>
+<div style="font-size: 13px; color: #6B7280">Tables: <code style="font-family: 'JetBrains Mono', monospace">{{ex.tables}}</code></div>
+<sc-if value="{{multiWay}}" hint-placeholder-val="{{ true }}">
+<div style="border-radius: 12px; background: #F5F3FF; border: 1px solid #DDD6FE; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 14px; font-weight: 700; color: #4C1D95">Solve this question {{nWays}} different ways</div>
+<div role="tablist" aria-label="Ways to solve it" style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ways}}" as="w" hint-placeholder-count="3">
+<button type="button" role="tab" onClick="{{w.pick}}" style="{{w.style}}">{{w.label}}</button>
+</sc-for>
+</div>
+<div style="font-size: 14px"><strong>{{wayName}}:</strong> {{wayGoal}}</div>
+</div>
+</sc-if>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #374151">Your query ({{dialectName}})
+<textarea rows="9" value="{{answer}}" onChange="{{setAnswer}}" spellcheck="false" placeholder="Write your SQL here, then compare with the solution." style="font-family: 'JetBrains Mono', monospace; font-size: 13.5px; line-height: 1.6; padding: 14px; border-radius: 12px; border: 1px solid #374151; background: #0B1020; color: #E5E7EB; resize: vertical"></textarea></label>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<button type="button" onClick="{{run}}" disabled="{{busy}}" style="min-height: 44px; padding: 0 20px; border-radius: 10px; border: 2px solid #4F46E5; background: #FFFFFF; color: #4F46E5; font-weight: 700">Run code</button>
+<button type="button" onClick="{{submit}}" disabled="{{busy}}" style="min-height: 44px; padding: 0 22px; border-radius: 10px; border: 0; background: #059669; color: #FFFFFF; font-weight: 700">Submit</button>
+<button type="button" onClick="{{toggleHint}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-weight: 600">{{hintLabel}}</button>
+<button type="button" onClick="{{toggleSol}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-weight: 600">{{solLabel}}</button>
+<span style="{{engineStyle}}">{{engineText}}</span>
+</div>
+<sc-if value="{{hasVerdict}}" hint-placeholder-val="{{ false }}">
+<div style="{{verdictStyle}}">
+<div style="font-weight: 700; font-size: 15px">{{verdictTitle}}</div>
+<div style="font-size: 14px; margin-top: 4px">{{verdictText}}</div>
+<sc-if value="{{showNextLevel}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{goNext}}" style="margin-top: 10px; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 0; background: #111827; color: #FFFFFF; font-weight: 600">{{nextLabel}}</button>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{hasOutput}}" hint-placeholder-val="{{ false }}">
+<div style="border: 1px solid #E5E7EB; border-radius: 12px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; gap: 8px; padding: 8px 12px; background: #F9FAFB; font-size: 12px; color: #4B5563; border-bottom: 1px solid #E5E7EB"><span style="font-weight: 600">Output</span><span>{{outMeta}}</span></div>
+<sc-if value="{{outIsError}}" hint-placeholder-val="{{ false }}">
+<pre style="margin: 0; padding: 12px 14px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #B91C1C; white-space: pre-wrap">{{outError}}</pre>
+</sc-if>
+<sc-if value="{{outIsTable}}" hint-placeholder-val="{{ false }}">
+<div style="overflow: auto; max-height: 320px">
+<table style="border-collapse: collapse; width: 100%; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">
+<thead><tr><sc-for list="{{outCols}}" as="c" hint-placeholder-count="3"><th style="position: sticky; top: 0; background: #F3F4F6; text-align: left; padding: 7px 10px; border-bottom: 1px solid #E5E7EB; font-family: Inter, sans-serif; font-size: 12px">{{c}}</th></sc-for></tr></thead>
+<tbody><sc-for list="{{outRows}}" as="r" hint-placeholder-count="3"><tr><sc-for list="{{r.cells}}" as="v" hint-placeholder-count="3"><td style="padding: 6px 10px; border-bottom: 1px solid #F1F5F9; white-space: nowrap">{{v}}</td></sc-for></tr></sc-for></tbody>
+</table>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{hasHints}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{hintItems}}" as="h" hint-placeholder-count="2">
+<div style="padding: 12px 14px; border-radius: 10px; background: #FEF3C7; border: 1px solid #FDE68A">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #92400E">{{h.title}}</div>
+<sc-if value="{{h.isText}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 6px 0 0; font-size: 14px; line-height: 1.55; white-space: pre-line">{{h.text}}</p>
+</sc-if>
+<sc-if value="{{h.isCode}}" hint-placeholder-val="{{ false }}">
+<pre style="margin: 8px 0 0; padding: 12px; background: #FFFBEB; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6; overflow-x: auto">{{h.text}}</pre>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{showSol}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #E5E7EB; padding-top: 14px">
+<div style="font-size: 15px; font-weight: 700">{{waysTitle}} · {{dialectName}}</div>
+<pre style="margin: 0; padding: 16px; background: #F3F4F6; border-radius: 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.65; overflow-x: auto">{{solution}}</pre>
+<sc-if value="{{hasNote}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #374151"><strong>When to use it:</strong> {{wayNote}}</p>
+</sc-if>
+<div style="border-top: 1px solid #E5E7EB; padding-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="font-size: 14px; font-weight: 600; margin-right: 4px">How did it go?</span>
+<sc-for list="{{grades}}" as="g" hint-placeholder-count="3">
+<button type="button" onClick="{{g.pick}}" style="{{g.style}}"><span style="display: block; font-weight: 600">{{g.name}}</span><span style="display: block; font-size: 12px; opacity: 0.8">{{g.when}}</span></button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</section>
+
+<nav aria-label="Questions" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; padding: 12px 16px">
+<button type="button" onClick="{{prevSet}}" disabled="{{isFirst}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-weight: 600">← Previous question</button>
+<div style="display: flex; flex-wrap: wrap; gap: 4px; justify-content: center">
+<sc-for list="{{pages}}" as="pg" hint-placeholder-count="10">
+<button type="button" onClick="{{pg.pick}}" aria-label="{{pg.aria}}" style="{{pg.style}}">{{pg.n}}</button>
+</sc-for>
+</div>
+<button type="button" onClick="{{nextSet}}" disabled="{{isLast}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #4F46E5; color: #FFFFFF; font-weight: 600">Next question →</button>
+</nav>
+
+<section aria-labelledby="schema" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; padding: 18px 24px">
+<h2 id="schema" style="margin: 0 0 10px; font-size: 15px">Practice database (same for every question)</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.6; color: #374151">
+<div><strong>customers</strong>(customer_id, name, city, signup_date)</div>
+<div><strong>orders</strong>(order_id, customer_id, order_date, status, amount)</div>
+<div><strong>products</strong>(product_id, name, category, price)</div>
+<div><strong>order_items</strong>(order_id, product_id, quantity)</div>
+<div><strong>employees</strong>(emp_id, name, manager_id, dept, salary)</div>
+<div><strong>logins</strong>(user_id, login_date)</div>
+</div>
+<p style="margin: 10px 0 0; font-size: 12px; color: #6B7280">orders.status is 'shipped', 'pending' or 'cancelled'. order_date is a timestamp; login_date is a date.</p>
+</section>
+</main>
+</div>

@@ -54,7 +54,7 @@ h1{font-size:22px !important;line-height:1.25}
 <div class="app-body" style="flex: 999 1 900px; min-width: 0; display: flex; flex-wrap: wrap">
 <aside aria-label="Topics" class="side-panel" style="flex: 0 1 290px; box-sizing: border-box; background: #FFFFFF; border-right: 1px solid #E5E7EB; padding: 22px 14px; display: flex; flex-direction: column; gap: 4px">
 <div style="padding: 0 8px 12px">
-<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7280">10 topics · {{totalCount}} questions</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7280">10 topics · {{qCount}} questions · {{totalCount}} ways</div>
 <div style="font-size: 13px; margin-top: 6px"><strong>{{doneCount}}</strong> solved · <strong>{{dueCount}}</strong> due for review</div>
 <div style="height: 6px; border-radius: 3px; background: #E5E7EB; margin-top: 8px; overflow: hidden"><div style="{{bar}}"></div></div>
 </div>
@@ -181,7 +181,7 @@ h1{font-size:22px !important;line-height:1.25}
 </nav>
 
 <section aria-labelledby="schema" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; padding: 18px 24px">
-<h2 id="schema" style="margin: 0 0 10px; font-size: 15px">Practice database (same for all 30 exercises)</h2>
+<h2 id="schema" style="margin: 0 0 10px; font-size: 15px">Practice database (same for every question)</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.6; color: #374151">
 <div><strong>customers</strong>(customer_id, name, city, signup_date)</div>
 <div><strong>orders</strong>(order_id, customer_id, order_date, status, amount)</div>
@@ -2753,7 +2753,7 @@ SELECT n FROM nums;`, note: 'The WHERE in the recursive part is the stop conditi
       pages, isFirst: q === 0, isLast: q === qs.length - 1,
       prevSet: () => { if (q > 0) go(t, q - 1); },
       nextSet: () => { if (q < qs.length - 1) go(t, q + 1); },
-      qTitle: ex.title, qPos: 'Question ' + (q + 1) + ' of ' + qs.length, totalCount: String(total),
+      qTitle: ex.title, qPos: 'Question ' + (q + 1) + ' of ' + qs.length, totalCount: String(total), qCount: String(T.reduce((n, x) => n + x.qs.length, 0)),
       doneCount: String(done), dueCount: String(due),
       bar: 'height: 100%; background: #4F46E5; width: ' + Math.round(done / total * 100) + '%'
     };

@@ -4,7 +4,9 @@ A personal learning app to go from SQL developer to data engineer by March 2027.
 It combines *Designing Data-Intensive Applications* (Kleppmann, 1st edition), SQL practice,
 interview drills and three portfolio projects.
 
-Live versions (private to the owner on claude.ai):
+**Web app:** https://boubabkk.github.io/DElab/ (source in `web/`, see `web/README.md`).
+
+Prototype versions (private to the owner on claude.ai):
 
 - DE Lab app: https://claude.ai/artifact/H9sZWArB5piQcoeuFNSYox
 - DE Lab Tutor (AI): https://claude.ai/artifact/2zo393iaG2H8dFtnb4byuQ
@@ -26,6 +28,7 @@ Live versions (private to the owner on claude.ai):
 ## Repository layout
 
 ```
+web/            The web app (Vite + React), deployed to GitHub Pages
 app/            Design-canvas screens (*.dc.html) and canvas.json
   lab/          One file per screen
 tutor/          AI tutor page (single HTML file)

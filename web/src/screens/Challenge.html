@@ -1,0 +1,131 @@
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5FA}
+a{color:#3B4FD8}a:hover{color:#26339A}
+button,select{font:inherit;cursor:pointer}
+td,th{padding:7px 10px;border-bottom:1px solid #E5E7EB;text-align:left}
+@media (max-width: 900px){
+.app-root{flex-direction:column !important;flex-wrap:nowrap !important}
+.app-nav{flex:none !important;width:100% !important;box-sizing:border-box !important;flex-direction:row !important;align-items:center !important;overflow-x:auto !important;padding:8px 10px !important;gap:4px !important;position:sticky;top:0;z-index:20}
+.app-nav a{white-space:nowrap;flex:none;padding:0 12px !important}
+.app-nav .nav-brand{padding:0 8px 0 2px !important;flex:none}
+.app-nav .nav-extra{display:none !important}
+.app-body{flex:1 1 auto !important;width:100% !important}
+.side-panel{flex:1 1 100% !important;max-width:none !important;border-right:0 !important;border-bottom:1px solid #E5E7EB;max-height:280px;overflow-y:auto}
+.main-pane{padding:16px !important}
+.pane-pad{padding:16px !important}
+}
+@media (max-width: 600px){
+h1{font-size:22px !important;line-height:1.25}
+.main-pane section{padding:16px !important}
+.hide-sm{display:none !important}
+}
+</style>
+</helmet>
+<div class="app-body" style="flex: 999 1 900px; min-width: 0; display: flex; flex-direction: column">
+<header style="background: #FFFFFF; border-bottom: 1px solid #E5E7EB; padding: 14px 24px 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
+<div style="font-size: 13px; color: #6B7280"><a href="Book.dc.html" style="color: #6B7280">Book</a> › Challenges › <span style="color: #111827; font-weight: 600">Ch. {{cur.ch}} · {{cur.chName}}</span></div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 12px; color: #374151">{{solvedCount}} of 24 solved<div style="width: 120px; height: 6px; border-radius: 3px; background: #E5E7EB; overflow: hidden"><div style="height: 6px; width: {{solvedPct}}%; background: #059669"></div></div></div>
+</div>
+<div role="tablist" aria-label="Chapters" style="display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px">
+<sc-for list="{{chapters}}" as="k" hint-placeholder-count="12">
+<button type="button" role="tab" aria-selected="{{k.sel}}" title="{{k.name}}" onClick="{{k.pick}}" style="{{k.style}}">Ch. {{k.n}}<span style="display: block; font-size: 11px; font-weight: 500; opacity: 0.75">{{k.done}}</span></button>
+</sc-for>
+</div>
+<div role="tablist" aria-label="Challenges in this chapter" style="display: flex; gap: 4px; flex-wrap: wrap">
+<sc-for list="{{inChapter}}" as="x" hint-placeholder-count="2">
+<button type="button" role="tab" aria-selected="{{x.sel}}" onClick="{{x.pick}}" style="{{x.style}}">{{x.mark}}{{x.title}}</button>
+</sc-for>
+</div>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 0; flex: 1">
+<section aria-label="Problem" class="pane-pad" style="flex: 1 1 400px; min-width: 0; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; gap: 16px; border-right: 1px solid #E5E7EB; background: #FFFFFF">
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 600">
+<span style="{{levelStyle}}">{{cur.level}}</span>
+<span style="padding: 5px 10px; border-radius: 999px; background: #EEF2FF; color: #3730A3">Ch. {{cur.ch}} · {{cur.concept}}</span>
+</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">{{cur.title}}</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #374151">{{cur.story}}</p>
+<div style="border: 1px solid #E5E7EB; border-radius: 12px; padding: 12px 14px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.8; background: #F9FAFB">
+<div style="font-family: Inter, sans-serif; font-size: 12px; font-weight: 700; color: #6B7280; margin-bottom: 4px">transit-platform/</div>
+<sc-for list="{{files}}" as="f" hint-placeholder-count="3">
+<div style="{{f.style}}"><span style="{{f.iconStyle}}">{{f.icon}}</span> {{f.name}} <span style="font-family: Inter, sans-serif; font-weight: 500; font-size: 12px; color: #DC2626">{{f.note}}</span></div>
+</sc-for>
+</div>
+<sc-if value="{{hasSample}}" hint-placeholder-val="{{ true }}">
+<div>
+<h2 style="margin: 0 0 8px; font-size: 14px">{{sample.name}}: example input</h2>
+<div style="overflow-x: auto; border: 1px solid #E5E7EB; border-radius: 10px">
+<table style="border-collapse: collapse; width: 100%; font-size: 13px; font-family: 'JetBrains Mono', monospace; white-space: nowrap">
+<thead style="background: #F9FAFB; font-family: Inter, sans-serif; font-size: 12px"><tr><sc-for list="{{sample.cols}}" as="c" hint-placeholder-count="3"><th>{{c}}</th></sc-for></tr></thead>
+<tbody><sc-for list="{{sample.rows}}" as="r" hint-placeholder-count="3"><tr style="{{r.style}}"><sc-for list="{{r.cells}}" as="v" hint-placeholder-count="3"><td>{{v}}</td></sc-for></tr></sc-for></tbody>
+</table>
+</div>
+<p style="margin: 6px 0 0; font-size: 12px; color: #6B7280">{{sample.note}}</p>
+</div>
+</sc-if>
+<sc-if value="{{hasExpected}}" hint-placeholder-val="{{ false }}">
+<div>
+<h2 style="margin: 0 0 8px; font-size: 14px">Expected output</h2>
+<div style="border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; max-width: 380px">
+<table style="border-collapse: collapse; width: 100%; font-size: 13px; font-family: 'JetBrains Mono', monospace">
+<thead style="background: #F9FAFB; font-family: Inter, sans-serif; font-size: 12px"><tr><sc-for list="{{expected.cols}}" as="c" hint-placeholder-count="3"><th>{{c}}</th></sc-for></tr></thead>
+<tbody><sc-for list="{{expected.rows}}" as="r" hint-placeholder-count="2"><tr><sc-for list="{{r.cells}}" as="v" hint-placeholder-count="3"><td>{{v}}</td></sc-for></tr></sc-for></tbody>
+</table>
+</div>
+</div>
+</sc-if>
+<a href="{{bookHref}}" style="font-size: 14px; font-weight: 500">Review chapter {{cur.ch}} in the book</a>
+</section>
+
+<section aria-label="Code" class="pane-pad" style="flex: 1 1 520px; min-width: 0; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #0B1020; border-radius: 14px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 16px; background: #141A2E; font-size: 12px; color: #9CA3AF"><span style="font-family: 'JetBrains Mono', monospace">{{cur.file}}</span><span>{{blankCount}} missing pieces</span></div>
+<div style="padding: 16px; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; line-height: 2; color: #E5E7EB; overflow-x: auto">
+<sc-for list="{{lines}}" as="ln" hint-placeholder-count="8"><div style="white-space: pre; min-height: 2em"><sc-for list="{{ln.segs}}" as="sg" hint-placeholder-count="3"><sc-if value="{{sg.isText}}" hint-placeholder-val="{{ true }}"><sc-for list="{{sg.tk}}" as="tk" hint-placeholder-count="3"><span style="{{tk.s}}">{{tk.t}}</span></sc-for></sc-if><sc-if value="{{sg.isBlank}}" hint-placeholder-val="{{ false }}"><select aria-label="{{sg.label}}" value="{{sg.val}}" onChange="{{sg.set}}" style="{{sg.style}}"><option value="">choose…</option><sc-for list="{{sg.opts}}" as="op" hint-placeholder-count="4"><option value="{{op.v}}">{{op.t}}</option></sc-for></select></sc-if></sc-for></div></sc-for>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" onClick="{{run}}" style="min-height: 44px; padding: 0 22px; border-radius: 10px; border: 0; background: #4F46E5; color: #FFFFFF; font-weight: 600">Run tests</button>
+<button type="button" onClick="{{reset}}" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-weight: 500">Reset</button>
+</div>
+
+<sc-if value="{{ran}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 700; font-size: 15px">{{summary}}</div>
+<sc-for list="{{tests}}" as="t" hint-placeholder-count="3">
+<div style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px">
+<span style="{{t.badge}}">{{t.mark}}</span>
+<div><div style="font-weight: 600">{{t.name}}</div><div style="color: #4B5563; font-size: 13px">{{t.note}}</div></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{allPass}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 2px solid #4F46E5; border-radius: 12px; padding: 18px">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4F46E5">Interview round</div>
+<p style="margin: 6px 0 12px; font-weight: 600; font-size: 15px">{{mq.q}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px">
+<sc-for list="{{mcq}}" as="o" hint-placeholder-count="4">
+<button type="button" onClick="{{o.pick}}" style="{{o.style}}">{{o.text}}</button>
+</sc-for>
+</div>
+<sc-if value="{{mcqAnswered}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 12px 0 0; font-size: 14px; line-height: 1.55; padding: 10px 12px; border-radius: 8px; background: {{mcqBg}}"><strong>{{mcqVerdict}}</strong> {{mq.why}}</p>
+</sc-if>
+</div>
+</sc-if>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; margin-top: auto">
+<button type="button" onClick="{{prev}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; font-weight: 600; font-size: 14px">← Previous challenge</button>
+<button type="button" onClick="{{next}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #111827; color: #FFFFFF; font-weight: 600; font-size: 14px">Next: {{nextTitle}} →</button>
+</div>
+</section>
+</div>
+</div>
