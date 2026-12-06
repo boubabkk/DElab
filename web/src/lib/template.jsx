@@ -8,7 +8,7 @@ const ONLY_HOLE = /^\{\{\s*([^}]+?)\s*\}\}$/;
 const EVENTS = { onclick: 'onClick', onchange: 'onChange', oninput: 'onInput', onkeydown: 'onKeyDown', onsubmit: 'onSubmit' };
 const RENAME = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', colspan: 'colSpan', rowspan: 'rowSpan', readonly: 'readOnly', maxlength: 'maxLength', autocomplete: 'autoComplete', spellcheck: 'spellCheck', viewbox: 'viewBox' };
 const BOOL = new Set(['disabled', 'checked', 'hidden', 'selected', 'readonly', 'required', 'multiple', 'open']);
-const ROUTES = { Book: 'book', Challenge: 'challenges', SQL: 'sql', SQLPractice: 'practice', Projects: 'projects', Transit: 'transit' };
+const ROUTES = { Book: 'book', Challenge: 'challenges', SQL: 'sql', SQLPractice: 'practice', Projects: 'projects', Transit: 'transit', Workspace: 'workspace' };
 const cache = new Map();
 
 function lookup(path, scopes) {

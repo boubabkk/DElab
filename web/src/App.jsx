@@ -14,6 +14,8 @@ import ProjectsLogic from './screens/Projects.logic.js';
 import ProjectsTpl from './screens/Projects.html?raw';
 import TransitLogic from './screens/Transit.logic.js';
 import TransitTpl from './screens/Transit.html?raw';
+import WorkspaceLogic from './screens/Workspace.logic.js';
+import WorkspaceTpl from './screens/Workspace.html?raw';
 
 const SQLExplainer = (props) => <Screen Logic={ExplainerLogic} template={ExplainerTpl} {...props} />;
 const IMPORTS = { SQLExplainer };
@@ -24,9 +26,10 @@ const ROUTES = {
   book: { title: 'Book', Logic: BookLogic, tpl: BookTpl },
   challenges: { title: 'Book challenges', Logic: ChallengeLogic, tpl: ChallengeTpl, sub: true },
   sql: { title: 'SQL', Logic: SQLLogic, tpl: SQLTpl },
-  practice: { title: 'SQL practice', Logic: PracticeLogic, tpl: PracticeTpl, sub: true }
+  practice: { title: 'SQL practice', Logic: PracticeLogic, tpl: PracticeTpl, sub: true },
+  workspace: { title: 'SQL workspace', Logic: WorkspaceLogic, tpl: WorkspaceTpl, sub: true }
 };
-const ORDER = ['projects', 'transit', 'book', 'challenges', 'sql', 'practice'];
+const ORDER = ['projects', 'transit', 'book', 'challenges', 'sql', 'practice', 'workspace'];
 
 function readHash() {
   const h = window.location.hash.replace(/^#\/?/, '');

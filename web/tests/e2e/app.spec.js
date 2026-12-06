@@ -6,7 +6,8 @@ const ROUTES = [
   ['book', 'Reliable, Scalable, and Maintainable Applications'],
   ['challenges', 'The dashboard shows the wrong delays'],
   ['sql', 'Learn it, see it, solve it'],
-  ['practice', 'Price range']
+  ['practice', 'Price range'],
+  ['workspace', 'How apps talk to databases']
 ];
 
 test.describe('every screen', () => {

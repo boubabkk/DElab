@@ -10,4 +10,5 @@ export const template = (name) => fs.readFileSync(path.join(dir, name + '.html')
 export function html(name, inst, imports = {}) {
   return renderToStaticMarkup(renderTemplate(template(name), inst.renderVals(), imports));
 }
-export const text = (markup) => markup.replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+export const text = (markup) => markup.replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ')
+  .replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ');

@@ -4,7 +4,7 @@ The DE Lab learning app as a standalone web app (Vite + React).
 
 Screens: Projects (with the Montréal Transit target dashboard), Book (lessons and interactive
 figures), Book challenges, SQL (lessons, animated explainer, several-ways problems) and
-SQL practice, which runs real PostgreSQL in the browser with PGlite.
+SQL practice, which runs real PostgreSQL in the browser with PGlite, and the SQL workspace, which animates how a query runs step by step.
 
 ## Run it on your PC
 
@@ -49,6 +49,8 @@ The first time, install the browser for Playwright: `npx playwright install chro
 | `tests/unit/screens.test.js` | Every screen's logic: 72 lessons × 4 tabs, 12 figures, 24 challenges, 17 SQL lessons, explainer, projects, 91 practice questions |
 | `tests/unit/practice.integration.test.js` | Submits every PostgreSQL solution to real PostgreSQL (PGlite) and expects "Correct" |
 | `tests/e2e/app.spec.js` | Desktop browser: menu styling, navigation, and the main interactions on each screen; fails on any console error |
+| `tests/unit/workspace.test.js` | SQL workspace: every lesson and step, keyboard, search, hover tracing, and each lesson result checked against real PostgreSQL |
+| `tests/e2e/workspace.spec.js` | SQL workspace in the browser: steps, keyboard, autoplay, search, hover, zoom and pan |
 | `tests/e2e/mobile.spec.js` | Phone size: top menu and no sideways scrolling |
 
 ## Deploy

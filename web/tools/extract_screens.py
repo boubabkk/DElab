@@ -8,7 +8,7 @@ import re, sys, os
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC=os.path.join(ROOT,'app','lab')
 OUT=os.path.join(ROOT,'web','src','screens')
-for name in ['Book','Challenge','SQL','SQLPractice','SQLExplainer','Projects','Transit']:
+for name in ['Book','Challenge','SQL','SQLPractice','SQLExplainer','Projects','Transit','Workspace']:
     s=open(f'{SRC}/{name}.dc.html').read()
     x0=s.index('<x-dc>')+len('<x-dc>'); x1=s.index('</x-dc>')
     body=s[x0:x1]

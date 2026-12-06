@@ -1,0 +1,180 @@
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5FA}
+a{color:#3B4FD8}a:hover{color:#26339A}
+button{font:inherit;cursor:pointer}
+th,td{padding:9px 12px;border-bottom:1px solid #E5E7EB;text-align:left;vertical-align:top}
+@media (max-width: 900px){
+.app-root{flex-direction:column !important;flex-wrap:nowrap !important}
+.app-nav{flex:none !important;width:100% !important;box-sizing:border-box !important;flex-direction:row !important;align-items:center !important;overflow-x:auto !important;padding:8px 10px !important;gap:4px !important;position:sticky;top:0;z-index:20}
+.app-nav a{white-space:nowrap;flex:none;padding:0 12px !important}
+.app-nav .nav-brand{padding:0 8px 0 2px !important;flex:none}
+.app-nav .nav-extra{display:none !important}
+.app-body{flex:1 1 auto !important;width:100% !important}
+.side-panel{flex:1 1 100% !important;max-width:none !important;border-right:0 !important;border-bottom:1px solid #E5E7EB;max-height:280px;overflow-y:auto}
+.main-pane{padding:16px !important}
+.pane-pad{padding:16px !important}
+}
+@media (max-width: 600px){
+h1{font-size:22px !important;line-height:1.25}
+.main-pane section{padding:16px !important}
+.hide-sm{display:none !important}
+}
+@keyframes wsPop{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes wsSlide{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@keyframes wsDraw{from{opacity:0}to{opacity:1}}
+@keyframes wsShimmer{0%{background-position:-200px 0}100%{background-position:200px 0}}
+.ws-link{animation:wsDraw .5s ease}
+.ws-skel{height:96px;border-radius:10px;background:linear-gradient(90deg,#F3F4F6 0%,#E5E7EB 50%,#F3F4F6 100%);background-size:400px 100%;animation:wsShimmer 1.2s linear infinite}
+.ws-hit:hover,.ws-hit:focus-visible{background:#EEF2FF !important}
+.ws-root:focus-visible{box-shadow:0 0 0 3px #A5B4FC;border-radius:14px}
+kbd{font-family:'JetBrains Mono',monospace;font-size:11px;padding:1px 5px;border:1px solid #D1D5DB;border-radius:4px;background:#FFFFFF}
+@media (max-width: 900px){.ws-drawer{flex:1 1 100% !important}}
+</style>
+</helmet>
+<div class="app-body" style="flex: 999 1 900px; min-width: 0; box-sizing: border-box; padding: 20px 24px; background: #F4F5FA">
+<section class="ws-root" tabindex="0" onKeyDown="{{key}}" aria-label="SQL workspace. Keyboard: left and right arrows change step, P autoplay, R replay, F fit, [ lessons, / search" style="position: relative; display: flex; flex-direction: column; gap: 14px; outline: none">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px; min-width: 0">
+<button type="button" onClick="{{toggleDrawer}}" aria-label="{{drawerLabel}}" title="Lessons ( [ )" style="width: 44px; height: 44px; flex: none; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="#111827" stroke-width="2" stroke-linecap="round"></path></svg></button>
+<div style="min-width: 0">
+<div style="font-size: 12px; color: #6B7280; font-weight: 600">SQL workspace · step through how a query runs</div>
+<h1 style="margin: 2px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; line-height: 1.2">{{les.title}}</h1>
+</div>
+</div>
+<button type="button" onClick="{{openSearch}}" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #4B5563; font-size: 14px; min-width: 240px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="#6B7280" stroke-width="2" fill="none"></circle><path d="M11 11l3.5 3.5" stroke="#6B7280" stroke-width="2" stroke-linecap="round"></path></svg><span style="flex: 1; text-align: left">Search lessons and steps</span><kbd style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 2px 7px; border-radius: 6px; border: 1px solid #D1D5DB; background: #F9FAFB">/</kbd></button>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch">
+
+<sc-if value="{{drawer}}" hint-placeholder-val="{{ true }}">
+<nav aria-label="Workspace lessons" class="ws-drawer" style="flex: 0 0 250px; box-sizing: border-box; background: #111827; color: #E5E7EB; border-radius: 14px; padding: 16px 12px; display: flex; flex-direction: column; gap: 14px; animation: wsSlide 0.25s ease">
+<sc-for list="{{chapters}}" as="c" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #A5B4FC; padding: 0 10px 4px">Chapter {{c.n}} · {{c.name}}</div>
+<sc-for list="{{c.lessons}}" as="l" hint-placeholder-count="2">
+<button type="button" onClick="{{l.pick}}" aria-current="{{l.cur}}" style="{{l.s}}"><span>{{l.title}}</span><span style="flex: none; min-width: 22px; height: 22px; border-radius: 11px; background: rgba(255,255,255,0.14); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; padding: 0 6px">{{l.mark}}</span></button>
+</sc-for>
+<sc-for list="{{c.soon}}" as="x" hint-placeholder-count="1">
+<div style="display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; font-size: 13px; color: #6B7280"><span>{{x.t}}</span><span style="font-size: 11px">soon</span></div>
+</sc-for>
+</div>
+</sc-for>
+</nav>
+</sc-if>
+
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div ref="{{setVp}}" onPointerDown="{{down}}" onPointerMove="{{move}}" onPointerUp="{{up}}" onPointerCancel="{{up}}" style="position: relative; height: 540px; overflow: hidden; border-radius: 14px; border: 1px solid #D1D5DB; background-color: #FBFBFD; background-image: radial-gradient(#D7DAE3 1px, transparent 1px); background-size: 22px 22px; cursor: grab; touch-action: none; user-select: none">
+<div style="{{world}}">
+<svg width="1" height="1" style="position: absolute; left: 0; top: 0; overflow: visible" aria-hidden="true">
+<sc-for list="{{paths}}" as="p" hint-placeholder-count="4">
+<path d="{{p.d}}" fill="none" stroke="{{p.stroke}}" stroke-width="{{p.w}}" stroke-dasharray="{{p.dash}}" stroke-linecap="round" class="ws-link"></path>
+</sc-for>
+</svg>
+<sc-for list="{{tables}}" as="t" hint-placeholder-count="2">
+<div style="{{t.frame}}">
+<div style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; background: #111827; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" stroke="#A5B4FC" stroke-width="1.5" fill="none"></rect><path d="M1.5 6.5h13M6 6.5v7" stroke="#A5B4FC" stroke-width="1.5"></path></svg>{{t.name}}</div>
+<div style="{{t.grid}}; background: #F9FAFB"><sc-for list="{{t.cols}}" as="h" hint-placeholder-count="4"><div style="{{h.s}}">{{h.c}}</div></sc-for></div>
+<sc-for list="{{t.rows}}" as="r" hint-placeholder-count="6">
+<div onMouseEnter="{{r.enter}}" onMouseLeave="{{r.leave}}" style="{{r.s}}">
+<div style="{{t.grid}}; height: 32px"><sc-for list="{{r.cells}}" as="v" hint-placeholder-count="4"><div style="{{v.s}}">{{v.v}}</div></sc-for></div>
+<sc-if value="{{r.hasRank}}" hint-placeholder-val="{{ false }}"><span style="{{t.rankStyle}}">{{r.rank}}</span></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-for>
+
+<sc-if value="{{hasApp}}" hint-placeholder-val="{{ true }}">
+<div style="{{appStyle}}">
+<div style="display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; background: #F3F4F6; border-bottom: 1px solid #E5E7EB"><span style="width: 9px; height: 9px; border-radius: 50%; background: #F87171"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #FBBF24"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #34D399"></span><span style="margin-left: 8px; flex: 1; font-size: 12px; color: #6B7280; background: #FFFFFF; border-radius: 6px; padding: 3px 8px; font-family: 'JetBrains Mono', monospace">shop.example/store?max=50</span></div>
+<div style="padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 18px">Under $50</strong><span style="font-size: 12px; color: #6B7280">The app's store page</span></div>
+<sc-if value="{{appEmpty}}" hint-placeholder-val="{{ false }}"><div style="height: 230px; border: 2px dashed #E5E7EB; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #9CA3AF; font-size: 14px">No products yet</div></sc-if>
+<sc-if value="{{appLoading}}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><div class="ws-skel"></div><div class="ws-skel"></div><div class="ws-skel"></div><div class="ws-skel"></div></div></sc-if>
+<sc-if value="{{appCardsOn}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{appCards}}" as="a" hint-placeholder-count="4">
+<div onMouseEnter="{{a.enter}}" onMouseLeave="{{a.leave}}" style="{{a.s}}"><div style="height: 48px; border-radius: 8px; background: #EEF2FF"></div><div style="font-weight: 600; font-size: 13px">{{a.name}}</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #4F46E5">{{a.price}}</div></div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-for list="{{badges}}" as="b" hint-placeholder-count="1"><span style="{{b.s}}">{{b.text}}</span></sc-for>
+</div>
+
+<div style="position: absolute; right: 10px; top: 10px; display: flex; align-items: center; gap: 4px; background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 10px; padding: 3px">
+<button type="button" onClick="{{zoomOut}}" aria-label="Zoom out" style="width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; font-size: 18px; font-weight: 700">−</button>
+<span style="min-width: 48px; text-align: center; font-size: 12px; font-weight: 600; font-family: 'JetBrains Mono', monospace">{{zoomPct}}</span>
+<button type="button" onClick="{{zoomIn}}" aria-label="Zoom in" style="width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; font-size: 18px; font-weight: 700">+</button>
+<button type="button" onClick="{{fitView}}" title="Fit (F)" style="height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: #EEF2FF; color: #3730A3; font-size: 12px; font-weight: 700">Fit</button>
+</div>
+<div style="position: absolute; left: 10px; bottom: 10px; font-size: 12px; color: #6B7280; background: rgba(255,255,255,0.9); padding: 4px 8px; border-radius: 6px">Drag to pan · scroll to zoom · hover a row</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; padding: 10px 12px">
+<button type="button" onClick="{{prev}}" disabled="{{isFirst}}" aria-label="Previous step (left arrow)" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; font-size: 18px">←</button>
+<button type="button" onClick="{{togglePlay}}" title="Autoplay (P)" style="min-width: 110px; height: 44px; border-radius: 10px; border: 0; background: #4F46E5; color: #FFFFFF; font-weight: 700; font-size: 14px">{{playLabel}}</button>
+<button type="button" onClick="{{next}}" disabled="{{isLast}}" aria-label="Next step (right arrow)" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; font-size: 18px">→</button>
+<div style="flex: 1 1 200px; display: flex; gap: 5px; align-items: center">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="6"><button type="button" onClick="{{d.pick}}" aria-label="{{d.label}}" title="{{d.label}}" style="{{d.s}}"></button></sc-for>
+</div>
+<span style="font-size: 13px; font-weight: 600; color: #374151; white-space: nowrap">Step {{stepN}} of {{N}}</span>
+<button type="button" onClick="{{replay}}" title="Replay step (R)" style="height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; font-size: 13px; font-weight: 600">Replay</button>
+<button type="button" onClick="{{cycleSpeed}}" aria-label="Playback speed" style="height: 44px; min-width: 52px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; font-size: 13px; font-weight: 700; font-family: 'JetBrains Mono', monospace">{{speedLabel}}</button>
+</div>
+<p style="margin: 0; font-size: 12px; color: #6B7280">Click the workspace, then use the keyboard: <kbd>←</kbd> <kbd>→</kbd> steps · <kbd>P</kbd> autoplay · <kbd>R</kbd> replay · <kbd>F</kbd> fit · <kbd>[</kbd> lessons · <kbd>/</kbd> or <kbd>Ctrl K</kbd> search</p>
+</div>
+
+<div style="flex: 1 1 320px; max-width: 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<section aria-live="polite" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-top: 4px solid #4F46E5; border-radius: 14px; padding: 16px">
+<div style="font-size: 12px; font-weight: 700; color: #4F46E5; letter-spacing: 0.04em; text-transform: uppercase">Step {{stepN}} of {{N}}</div>
+<h2 style="margin: 4px 0 8px; font-size: 18px; line-height: 1.3">{{S.title}}</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #374151">{{S.text}}</p>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 15px">Result</h2><span style="font-size: 12px; color: #6B7280">{{resCount}}</span></div>
+<sc-if value="{{noResult}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 18px; border: 2px dashed #E5E7EB; border-radius: 10px; text-align: center; font-size: 13px; color: #9CA3AF">The result appears once SELECT runs.</p></sc-if>
+<sc-if value="{{hasResult}}" hint-placeholder-val="{{ true }}">
+<div style="overflow-x: auto; border: 1px solid #E5E7EB; border-radius: 10px">
+<table style="width: 100%; border-collapse: collapse; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">
+<thead><tr><sc-for list="{{resCols}}" as="c" hint-placeholder-count="2"><th style="text-align: left; padding: 7px 10px; background: #F9FAFB; color: #6B7280; font-size: 11px; text-transform: uppercase">{{c}}</th></sc-for></tr></thead>
+<tbody><sc-for list="{{resRows}}" as="r" hint-placeholder-count="3"><tr onMouseEnter="{{r.enter}}" onMouseLeave="{{r.leave}}" style="{{r.s}}"><sc-for list="{{r.cells}}" as="v" hint-placeholder-count="2"><td style="padding: 7px 10px; border-top: 1px solid #F3F4F6">{{v}}</td></sc-for></tr></sc-for></tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 12px; color: #6B7280">Hover a row to light up its source rows on the canvas.</p>
+</sc-if>
+</section>
+<section style="background: #0B1020; border-radius: 14px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; padding: 8px 14px; background: #141A2E; font-size: 12px; color: #9CA3AF"><span style="font-family: 'JetBrains Mono', monospace">query.sql</span><span>active clause highlighted</span></div>
+<div style="padding: 10px 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.8; color: #E5E7EB; overflow-x: auto">
+<sc-for list="{{lines}}" as="ln" hint-placeholder-count="4"><div style="{{ln.s}}"><sc-for list="{{ln.tk}}" as="tk" hint-placeholder-count="3"><span style="{{tk.s}}">{{tk.t}}</span></sc-for></div></sc-for>
+</div>
+</section>
+</div>
+</div>
+
+<sc-if value="{{search}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 30; background: rgba(17,24,39,0.35); border-radius: 14px; display: flex; justify-content: center; align-items: flex-start; padding-top: 80px">
+<div role="dialog" aria-label="Search lessons" style="width: min(560px, 92%); background: #FFFFFF; border-radius: 14px; box-shadow: 0 20px 50px rgba(17,24,39,0.25); overflow: hidden; animation: wsPop 0.2s ease">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid #E5E7EB">
+<label for="ws-search" style="font-size: 13px; font-weight: 700; color: #4F46E5">Search</label>
+<input id="ws-search" ref="{{setSearchInput}}" value="{{q}}" onChange="{{setQ}}" onKeyDown="{{searchKey}}" placeholder="join, HAVING, NULL, app…" autocomplete="off" style="flex: 1; min-height: 40px; border: 0; outline: none; font-size: 16px">
+<button type="button" onClick="{{closeSearch}}" style="height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid #D1D5DB; background: #FFFFFF; font-size: 12px">Esc</button>
+</div>
+<div style="max-height: 360px; overflow-y: auto; padding: 6px">
+<sc-for list="{{hits}}" as="h" hint-placeholder-count="4">
+<button type="button" onClick="{{h.pick}}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 48px; padding: 8px 12px; border: 0; border-radius: 8px; background: transparent; text-align: left" class="ws-hit"><span style="font-weight: 600; font-size: 14px; color: #111827">{{h.title}}</span><span style="font-size: 12px; color: #6B7280">{{h.sub}}</span></button>
+</sc-for>
+<sc-if value="{{noHits}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 18px; text-align: center; color: #6B7280; font-size: 14px">No lesson or step matches.</p></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+</section>
+</div>
